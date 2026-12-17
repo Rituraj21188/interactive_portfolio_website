@@ -1,1309 +1,1298 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>RITURAJ GOGOI // CYBER-SPATIAL INTELLIGENCE &amp; UAV LiDAR</title>
-  
-  <!-- Material Symbols Outlined -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-  
-  <!-- Google Fonts: Orbitron, Rajdhani, JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;800&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet"/>
-  
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rituraj Gogoi — UAV Photogrammetry, LiDAR &amp; Web-GIS Engineering</title>
+  <meta name="description" content="Survey-grade drone mapping, RTK/PPK ground control, LiDAR terrain modeling, AI canopy analytics, and interactive WebGL digital twins across Northeast India." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&display=swap" rel="stylesheet" />
+
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
     tailwind.config = {
-      darkMode: "class",
       theme: {
         extend: {
           colors: {
-            "neon-cyan": "#00f3ff",
-            "neon-pink": "#ff0055",
-            "neon-green": "#00ff66",
-            "neon-yellow": "#ffe600",
-            "neon-purple": "#a855f7",
-            "cyber-bg": "#030712",
-            "cyber-card": "rgba(10, 15, 30, 0.78)",
-            "cyber-border": "rgba(0, 243, 255, 0.28)",
-            "cyber-border-pink": "rgba(255, 0, 85, 0.35)",
-            "cyber-dark": "#02040a"
+            slatex: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              600: '#475569',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#0b1220'
+            },
+            brand: {
+              steel: '#0369a1',
+              sky: '#0284c7',
+              teal: '#0f766e',
+              ochre: '#b45309',
+              gold: '#d97706'
+            }
           },
           fontFamily: {
-            "cyber-display": ["Orbitron", "sans-serif"],
-            "cyber-ui": ["Rajdhani", "sans-serif"],
-            "cyber-mono": ["JetBrains Mono", "monospace"]
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
           }
         }
       }
-    }
+    };
   </script>
-  
+
   <style>
-    :root {
-      --neon-cyan: #00f3ff;
-      --neon-pink: #ff0055;
-      --neon-green: #00ff66;
-      --neon-yellow: #ffe600;
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
     }
 
-    /* Scanline & Glitch Grid Overlay */
-    .cyber-scanlines {
-      background: linear-gradient(
-        rgba(18, 16, 16, 0) 50%, 
-        rgba(0, 0, 0, 0.35) 50%
-      ), linear-gradient(
-        90deg,
-        rgba(255, 0, 0, 0.03),
-        rgba(0, 255, 0, 0.01),
-        rgba(0, 0, 255, 0.03)
-      );
-      background-size: 100% 3px, 6px 100%;
+    /* Subtle architectural coordinate grid for hero/header accents */
+    .topo-grid-subtle {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
     }
 
-    .cyber-grid {
-      background-image: 
-        linear-gradient(to right, rgba(0, 243, 255, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 243, 255, 0.06) 1px, transparent 1px);
-      background-size: 40px 40px;
+    .card-elevated {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-elevated:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
 
-    /* Cyberpunk Angled HUD Chamfers */
-    .cyber-clip {
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    .filter-pill {
+      transition: all 0.16s ease;
     }
-    .cyber-clip-sm {
-      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
-    }
-
-    /* Neon Streaks Animation */
-    @keyframes neonStreakH {
-      0% { transform: translateX(-100%); opacity: 0; }
-      20% { opacity: 1; }
-      80% { opacity: 1; }
-      100% { transform: translateX(1000%); opacity: 0; }
-    }
-    .animate-streak-cyan {
-      animation: neonStreakH 7s linear infinite;
-    }
-    .animate-streak-pink {
-      animation: neonStreakH 9s 2.5s linear infinite;
-    }
-    .animate-streak-green {
-      animation: neonStreakH 8s 4.8s linear infinite;
+    .filter-pill.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
     }
 
-    /* Glow utilities */
-    .glow-cyan {
-      box-shadow: 0 0 20px rgba(0, 243, 255, 0.25);
+    /* Theater & Lightbox Modal */
+    .modal-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
     }
-    .glow-pink {
-      box-shadow: 0 0 20px rgba(255, 0, 85, 0.3);
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
     }
-    .text-glow-cyan {
-      text-shadow: 0 0 8px rgba(0, 243, 255, 0.7);
+    .modal-dialog {
+      transform: scale(0.98) translateY(8px);
+      transition: transform 0.2s ease;
     }
-    .text-glow-pink {
-      text-shadow: 0 0 8px rgba(255, 0, 85, 0.7);
+    .modal-overlay.open .modal-dialog {
+      transform: scale(1) translateY(0);
     }
-
-    /* Modal Animation */
-    .modal-active {
-      opacity: 1 !important;
-      pointer-events: auto !important;
-    }
-    .modal-window-enter {
-      transform: scale(1) translateY(0) !important;
-    }
-    .window-maximized {
+    .modal-maximized {
       width: 100vw !important;
       height: 100dvh !important;
-      top: 0 !important;
-      left: 0 !important;
+      max-width: 100vw !important;
       border-radius: 0 !important;
-      resize: none !important;
+    }
+
+    /* Subtle slow pan for high-res still showcases */
+    @keyframes subtleZoom {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+    .animate-subtle-pan {
+      animation: subtleZoom 18s ease-in-out infinite;
     }
   </style>
 </head>
 
-<body class="bg-cyber-bg text-slate-100 font-cyber-ui antialiased selection:bg-neon-pink selection:text-white cyber-grid cyber-scanlines min-h-screen relative overflow-x-hidden">
+<body class="font-sans antialiased text-slatex-900 bg-slatex-50 selection:bg-brand-steel selection:text-white">
 
-  <!-- ================= AMBIENT NEON STREAKS ================= -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <!-- Horizontal Neon Laser Beams -->
-    <div class="absolute top-[18%] left-0 w-48 h-[2px] bg-gradient-to-r from-transparent via-neon-cyan to-transparent shadow-[0_0_12px_#00f3ff] animate-streak-cyan"></div>
-    <div class="absolute top-[48%] left-0 w-64 h-[2px] bg-gradient-to-r from-transparent via-neon-pink to-transparent shadow-[0_0_15px_#ff0055] animate-streak-pink"></div>
-    <div class="absolute top-[82%] left-0 w-56 h-[2px] bg-gradient-to-r from-transparent via-neon-green to-transparent shadow-[0_0_12px_#00ff66] animate-streak-green"></div>
-    
-    <!-- Neon Corner Radials -->
-    <div class="absolute -top-40 -left-40 w-96 h-96 bg-neon-cyan/10 rounded-full blur-[110px]"></div>
-    <div class="absolute top-1/3 -right-40 w-96 h-96 bg-neon-pink/10 rounded-full blur-[120px]"></div>
-    <div class="absolute -bottom-40 left-1/4 w-96 h-96 bg-neon-green/10 rounded-full blur-[110px]"></div>
-  </div>
-
-  <!-- ================= TOP HUD NAV BAR ================= -->
-  <header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-10 py-3 w-full bg-cyber-card backdrop-blur-xl border-b border-cyber-border shadow-[0_4px_30px_rgba(0,243,255,0.15)]">
-    <a class="font-cyber-display text-lg md:text-xl tracking-widest uppercase text-white flex items-center gap-3 group" href="#">
-      <div class="relative flex items-center justify-center w-8 h-8 cyber-clip-sm border border-neon-cyan bg-cyber-dark text-neon-cyan shadow-[0_0_10px_rgba(0,243,255,0.4)]">
-        <span class="material-symbols-outlined text-[18px] group-hover:rotate-90 transition-transform duration-300">radar</span>
-        <span class="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-neon-green shadow-[0_0_6px_#00ff66] animate-ping"></span>
-      </div>
-      <span class="text-glow-cyan tracking-wider font-extrabold">RITURAJ<span class="text-neon-pink">.</span>GOGOI</span>
-    </a>
-    
-    <nav class="hidden md:flex items-center gap-1 font-cyber-mono text-xs">
-      <a class="text-neon-cyan border border-cyber-border bg-neon-cyan/5 px-3 py-1.5 cyber-clip-sm hover:border-neon-cyan hover:shadow-[0_0_10px_rgba(0,243,255,0.4)] transition-all" href="#work">// 01_SPATIAL_WORK</a>
-      <a class="text-slate-400 hover:text-neon-pink hover:border-neon-pink/50 border border-transparent px-3 py-1.5 cyber-clip-sm transition-all" href="#unesco">// 02_UNESCO</a>
-      <a class="text-slate-400 hover:text-neon-green hover:border-neon-green/50 border border-transparent px-3 py-1.5 cyber-clip-sm transition-all" href="#about">// 03_PROFILE</a>
-      <a class="text-slate-400 hover:text-neon-yellow hover:border-neon-yellow/50 border border-transparent px-3 py-1.5 cyber-clip-sm transition-all" href="#credentials">// 04_AVIONICS</a>
-      <a class="text-slate-400 hover:text-neon-cyan hover:border-neon-cyan/50 border border-transparent px-3 py-1.5 cyber-clip-sm transition-all" href="#contact">// 05_UPLINK</a>
-    </nav>
-
-    <div class="flex items-center gap-2">
-      <button onclick="launchSpatialWindow('church')" class="w-9 h-9 cyber-clip-sm flex items-center justify-center border border-cyber-border bg-cyber-dark text-neon-cyan hover:border-neon-cyan hover:shadow-[0_0_12px_#00f3ff] transition-all" title="Launch Point Cloud Engine">
-        <span class="material-symbols-outlined text-[18px]">satellite_alt</span>
-      </button>
-      <button onclick="launchSpatialWindow('mine')" class="w-9 h-9 cyber-clip-sm flex items-center justify-center border border-cyber-border-pink bg-cyber-dark text-neon-pink hover:border-neon-pink hover:shadow-[0_0_12px_#ff0055] transition-all" title="Launch Mining Deck">
-        <span class="material-symbols-outlined text-[18px]">radar</span>
-      </button>
-      <a class="hidden sm:inline-flex items-center gap-1.5 ml-2 px-4 py-1.5 cyber-clip-sm bg-neon-pink text-white font-cyber-display text-xs font-bold tracking-wider hover:bg-neon-pink/80 transition-all glow-pink" href="#contact">
-        <span>MISSION INQUIRY</span>
-        <span class="material-symbols-outlined text-[14px]">bolt</span>
+  <!-- ================= TOP EXECUTIVE NAVIGATION ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slatex-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-slatex-900 text-white flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]">explore</span>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-base tracking-tight text-slatex-900">RITURAJ GOGOI</div>
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slatex-600">UAV Survey • LiDAR • Spatial AI</div>
+        </div>
       </a>
+
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slatex-600">
+        <a href="#demos" class="px-3 py-1.5 rounded-md hover:text-slatex-900 hover:bg-slatex-100 transition-colors">GIS Demos</a>
+        <a href="#gallery" class="px-3 py-1.5 rounded-md hover:text-slatex-900 hover:bg-slatex-100 transition-colors">Visual Gallery</a>
+        <a href="#capabilities" class="px-3 py-1.5 rounded-md hover:text-slatex-900 hover:bg-slatex-100 transition-colors">Capabilities</a>
+        <a href="#credentials" class="px-3 py-1.5 rounded-md hover:text-slatex-900 hover:bg-slatex-100 transition-colors">Credentials</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="tel:+919365410250" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slatex-200 bg-slatex-50 text-xs font-mono font-medium text-slatex-700 hover:border-slatex-300 transition-colors">
+          <span class="material-symbols-outlined text-[15px] text-brand-teal">call</span>
+          <span>+91 9365410250</span>
+        </a>
+        <a href="#contact" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slatex-900 text-white text-xs sm:text-sm font-semibold hover:bg-slatex-800 transition-colors shadow-sm">
+          <span>Project Inquiry</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- ================= IN-WINDOW MODAL VIEWPORT ================= -->
-  <div id="spatial-window-modal" class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-xl flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-200 p-2 md:p-6">
-    <div id="spatial-window-box" class="relative w-[96vw] md:w-[92vw] h-[88vh] max-w-[1550px] bg-cyber-dark border-2 border-neon-cyan rounded-lg shadow-[0_0_40px_rgba(0,243,255,0.3)] flex flex-col overflow-hidden resize transform scale-95 translate-y-3 transition-transform duration-200">
-      
-      <!-- Window Control Header -->
-      <div id="spatial-window-bar" class="h-12 bg-slate-950 px-4 border-b border-cyber-border flex items-center justify-between cursor-grab select-none flex-shrink-0">
-        <div class="flex items-center gap-3">
-          <span class="w-2.5 h-2.5 rounded-full bg-neon-green shadow-[0_0_8px_#00ff66] animate-pulse"></span>
-          <span id="spatial-window-title" class="font-cyber-mono text-xs md:text-sm text-neon-cyan font-bold tracking-wider uppercase">Live Cyber Spatial Matrix</span>
+  <!-- ================= EXECUTIVE HERO SECTION ================= -->
+  <section class="relative bg-slatex-900 text-white overflow-hidden border-b border-slatex-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <!-- Top Metadata Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-white/10 font-mono text-[11px] text-slate-300">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            DGCA Certified Remote Pilot • Assam &amp; Meghalaya
+          </span>
+          <span class="hidden md:inline text-slate-400">EPSG:32646 (WGS 84 / UTM Zone 46N)</span>
         </div>
+        <div class="flex items-center gap-4 text-slate-400">
+          <span>Operational Base: Guwahati &amp; Dibrugarh</span>
+          <span class="hidden sm:inline text-slate-600">|</span>
+          <a href="https://github.com/Rituraj21188" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-sky-200 transition-colors flex items-center gap-1">
+            <span>github.com/Rituraj21188</span>
+            <span class="material-symbols-outlined text-[13px]">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Copy & KPIs -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-block font-mono text-[11px] uppercase tracking-[0.18em] text-amber-300/90">
+            Northeast India • Aerial Surveying • GIS &amp; Spatial AI
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12] text-white">
+            Survey-Grade Drone Mapping, LiDAR Terrain &amp; Interactive Web-GIS
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Delivering end-to-end UAV surveying, RTK/PPK geodetic ground control, AI canopy and feature classification, and browser-based 2D/3D digital twins—engineered for steep hill topography, mining leases, tea estates, heritage monuments, and highway corridors.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#demos" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition-colors shadow-sm">
+              <span class="material-symbols-outlined text-[18px]">play_circle</span>
+              <span>Explore GIS Video Demos</span>
+            </a>
+            <a href="#gallery" class="inline-flex items-center gap-2 px-4 py-3 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 text-white text-sm font-medium transition-colors">
+              <span class="material-symbols-outlined text-[18px]">photo_library</span>
+              <span>High-Res Snaps</span>
+            </a>
+            <a href="#capabilities" class="inline-flex items-center gap-2 px-4 py-3 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 text-slate-200 text-sm font-medium transition-colors">
+              <span class="material-symbols-outlined text-[18px]">layers</span>
+              <span>Deliverables &amp; Stack</span>
+            </a>
+          </div>
+
+          <!-- 4 Executive KPI Tiles (Aligned with Prospectus) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            <div class="p-3.5 rounded-lg bg-white/5 border border-white/10">
+              <div class="font-display font-bold text-lg text-sky-300">&lt; 2.4 cm/px</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">RTK / PPK GSD</div>
+            </div>
+            <div class="p-3.5 rounded-lg bg-white/5 border border-white/10">
+              <div class="font-display font-bold text-lg text-white">PCS / GCS</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">CAD &amp; GIS Formats</div>
+            </div>
+            <div class="p-3.5 rounded-lg bg-white/5 border border-white/10">
+              <div class="font-display font-bold text-lg text-emerald-300">Zero SaaS</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Browser 3D Viewers</div>
+            </div>
+            <div class="p-3.5 rounded-lg bg-white/5 border border-white/10">
+              <div class="font-display font-bold text-lg text-amber-300">100% NE</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Rapid Mobilization</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive 3D LiDAR Terrain Simulation Viewport -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-xl overflow-hidden bg-slatex-950 border border-white/15 shadow-2xl">
+            <div id="threejs-hero-container" class="w-full h-[380px] sm:h-[430px] relative"></div>
+
+            <!-- Clean Subtle Telemetry Readout -->
+            <div class="absolute top-3.5 left-3.5 bg-slatex-900/85 backdrop-blur-md border border-white/10 rounded-lg px-3 py-2 font-mono text-[11px] text-slate-300 pointer-events-none">
+              <div class="flex items-center gap-2 text-sky-300 font-semibold mb-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span>UAV LiDAR TERRAIN PREVIEW</span>
+              </div>
+              <div class="text-[10px] text-slate-400">AGL: 120.0 m &bull; GSD &lt; 2.4 cm/px &bull; Overlap 80/75%</div>
+            </div>
+
+            <!-- Bottom Camera Controls -->
+            <div class="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <div class="flex items-center gap-1 bg-slatex-900/90 backdrop-blur-md border border-white/15 rounded-lg p-1 pointer-events-auto font-mono text-[11px]">
+                <button id="btn-cam-nadir" class="px-2.5 py-1 rounded text-slate-300 hover:text-white transition-colors">Nadir 90&deg;</button>
+                <button id="btn-cam-iso" class="px-2.5 py-1 rounded bg-sky-600 text-white font-semibold transition-colors">Iso 45&deg;</button>
+                <button id="btn-cam-orbit" class="px-2.5 py-1 rounded text-slate-300 hover:text-white transition-colors">Chase UAV</button>
+                <button id="btn-cam-wire" class="px-2.5 py-1 rounded text-slate-300 hover:text-white transition-colors">
+                  <span id="label-wire-mode">Points + Mesh</span>
+                </button>
+              </div>
+              <div id="heading-readout" class="bg-slatex-900/90 backdrop-blur-md border border-white/15 rounded-lg px-3 py-1.5 font-mono text-[11px] text-slate-300 pointer-events-auto">
+                BEARING: 042&deg; NNE
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- ================= SECTION 1: GIS VIDEO DEMOS & INTERACTIVE PORTALS ================= -->
+    <section id="demos" class="py-16 border-b border-slatex-200">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-brand-steel font-semibold mb-1.5">
+            01 // Interactive GIS &amp; Reality Capture Portfolio
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slatex-900 tracking-tight">
+            Deployed Web-GIS Platforms &amp; Video Demos
+          </h2>
+          <p class="text-slatex-600 text-sm sm:text-base mt-2 max-w-2xl">
+            Every card below streams a captured walkthrough from the live GIS repository. Click any platform to switch between the full HD video walkthrough and the live browser-based 2D/3D WebGL application.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs font-mono text-slatex-600 bg-white border border-slatex-200 rounded-lg px-3 py-2 self-start md:self-auto">
+          <span class="w-2 h-2 rounded-full bg-brand-teal"></span>
+          <span>12 Functional GIS Demos &bull; Zero Non-GIS Tools</span>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="demo-filters" class="flex flex-wrap gap-2 mb-8">
+        <button data-filter="all" class="filter-pill active px-3.5 py-1.5 rounded-full border border-slatex-300 bg-white text-xs font-semibold text-slatex-700 hover:border-slatex-900">
+          All GIS Systems (12)
+        </button>
+        <button data-filter="mining" class="filter-pill px-3.5 py-1.5 rounded-full border border-slatex-300 bg-white text-xs font-semibold text-slatex-700 hover:border-slatex-900">
+          Mining &amp; Statutory (2)
+        </button>
+        <button data-filter="tea" class="filter-pill px-3.5 py-1.5 rounded-full border border-slatex-300 bg-white text-xs font-semibold text-slatex-700 hover:border-slatex-900">
+          Tea, Forestry &amp; Spatial AI (3)
+        </button>
+        <button data-filter="civil" class="filter-pill px-3.5 py-1.5 rounded-full border border-slatex-300 bg-white text-xs font-semibold text-slatex-700 hover:border-slatex-900">
+          Civil, Corridors &amp; 3D Mesh (4)
+        </button>
+        <button data-filter="heritage" class="filter-pill px-3.5 py-1.5 rounded-full border border-slatex-300 bg-white text-xs font-semibold text-slatex-700 hover:border-slatex-900">
+          Heritage &amp; 3D Capture (1)
+        </button>
+        <button data-filter="eo" class="filter-pill px-3.5 py-1.5 rounded-full border border-slatex-300 bg-white text-xs font-semibold text-slatex-700 hover:border-slatex-900">
+          Urban &amp; Regional EO (2)
+        </button>
+      </div>
+
+      <!-- Dynamic Portfolio Grid (Populated cleanly by JS from GIS_DEMOS registry) -->
+      <div id="demos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ================= SECTION 2: HIGH-RESOLUTION SNAPSHOTS GALLERY ================= -->
+    <section id="gallery" class="py-16 border-b border-slatex-200">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-brand-teal font-semibold mb-1.5">
+            02 // High-Resolution Visual Inspection
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slatex-900 tracking-tight">
+            Prospectus &amp; Production Snapshots
+          </h2>
+          <p class="text-slatex-600 text-sm sm:text-base mt-2 max-w-2xl">
+            High-resolution captures from live photogrammetry point clouds, textured civil infrastructure meshes, statutory mine plans, and Assam tea estate canopy analytics. Click any frame to inspect full-size.
+          </p>
+        </div>
+      </div>
+
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ================= SECTION 3: 4-PILLAR ARCHITECTURE & DELIVERABLE MATRIX ================= -->
+    <section id="capabilities" class="py-16 border-b border-slatex-200">
+      <div class="mb-10">
+        <div class="font-mono text-xs uppercase tracking-widest text-brand-steel font-semibold mb-1.5">
+          03 // End-to-End Capability Architecture
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slatex-900 tracking-tight">
+          The 4-Pillar Aerial &amp; Spatial Intelligence Workflow
+        </h2>
+        <p class="text-slatex-600 text-sm sm:text-base mt-2 max-w-3xl">
+          Raw drone imagery is only the starting point. Our integrated workflow bridges centimeter-accurate RTK/PPK field acquisition with automated GIS analytics and zero-install browser portals.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div class="card-elevated rounded-xl p-6 border-t-4 border-t-brand-steel">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-steel mb-2">Pillar 01 &bull; Aerial &amp; Geodetic Capture</div>
+          <h3 class="font-display text-lg font-bold text-slatex-900 mb-3">DGCA-Certified Field Operations &amp; GNSS Control</h3>
+          <ul class="space-y-2 text-sm text-slatex-600">
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-brand-steel mt-0.5">check</span><span>DGCA-certified UAV flight operations across complex hill and valley terrain</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-brand-steel mt-0.5">check</span><span>RTK &amp; PPK multi-constellation GNSS base/rover geodetic control (GCPs)</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-brand-steel mt-0.5">check</span><span>High-overlap nadir and oblique photogrammetry (&lt; 2.4 cm/px GSD)</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-brand-steel mt-0.5">check</span><span>Standardized WGS 84 / UTM Zone 46N coordinate projection</span></li>
+          </ul>
+        </div>
+
+        <div class="card-elevated rounded-xl p-6 border-t-4 border-t-brand-teal">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-teal mb-2">Pillar 02 &bull; 3D Reality Capture &amp; Terrain</div>
+          <h3 class="font-display text-lg font-bold text-slatex-900 mb-3">Point Clouds, Bare-Earth DTMs &amp; Volumetric Audits</h3>
+          <ul class="space-y-2 text-sm text-slatex-600">
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-brand-teal mt-0.5">check</span><span>High-density classified 3D point clouds (LAS / LAZ / PLY formats)</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-brand-teal mt-0.5">check</span><span>Bare-earth Digital Terrain Models (DTM) &amp; Digital Surface Models (DSM)</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-brand-teal mt-0.5">check</span><span>Photorealistic textured 3D meshes (GLB / OBJ) for structural inspection</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-brand-teal mt-0.5">check</span><span>Survey-grade 1 m contour generation &amp; cut/fill stockpile volumetrics</span></li>
+          </ul>
+        </div>
+
+        <div class="card-elevated rounded-xl p-6 border-t-4 border-t-brand-ochre">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-ochre mb-2">Pillar 03 &bull; AI &amp; Computer Vision Analytics</div>
+          <h3 class="font-display text-lg font-bold text-slatex-900 mb-3">Automated Canopy, LULC &amp; Asset Classification</h3>
+          <ul class="space-y-2 text-sm text-slatex-600">
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-brand-ochre mt-0.5">check</span><span>Automated tea-bush, sapling, and shade-tree crown detection &amp; counting</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-brand-ochre mt-0.5">check</span><span>Height-Above-Ground (HAG) canopy profiling &amp; spray obstacle clearance</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-brand-ochre mt-0.5">check</span><span>Automated land-use / land-cover (LULC) segmentation &amp; encroachment alerts</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-brand-ochre mt-0.5">check</span><span>Assam Revenue DLR (Bigha-Katha-Lessa) native parcel area reporting</span></li>
+          </ul>
+        </div>
+
+        <div class="card-elevated rounded-xl p-6 border-t-4 border-t-slatex-800">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slatex-700 mb-2">Pillar 04 &bull; Interactive Web-GIS Portals</div>
+          <h3 class="font-display text-lg font-bold text-slatex-900 mb-3">Zero-Install Browser Digital Twins</h3>
+          <ul class="space-y-2 text-sm text-slatex-600">
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-slatex-800 mt-0.5">check</span><span>Custom browser-based 2D &amp; 3D spatial viewers — no desktop GIS required</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-slatex-800 mt-0.5">check</span><span>Interactive layer toggling (Orthomosaic, DSM, DTM, Contours, Lease Bounds)</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-slatex-800 mt-0.5">check</span><span>On-screen distance, area, elevation profile &amp; point-cloud measurements</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-slatex-800 mt-0.5">check</span><span>Zero recurring SaaS fees via Cloud-Optimized GeoTIFFs (COGs) &amp; PMTiles</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Standard Client Deliverable Matrix -->
+      <div class="bg-white border border-slatex-200 rounded-xl overflow-hidden shadow-sm">
+        <div class="px-6 py-4 bg-slatex-100 border-b border-slatex-200 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display font-bold text-base text-slatex-900">Standard Client Deliverable Matrix</h3>
+          <span class="font-mono text-[11px] text-slatex-600">WGS 84 / UTM &bull; CAD &amp; GIS Interoperable</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slatex-900 text-white font-mono text-xs uppercase">
+              <tr>
+                <th class="px-6 py-3.5 font-semibold">Deliverable Category</th>
+                <th class="px-6 py-3.5 font-semibold">Industry-Standard Formats</th>
+                <th class="px-6 py-3.5 font-semibold">Primary Engineering &amp; Decision Use</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slatex-200 text-slatex-700">
+              <tr class="hover:bg-slatex-50">
+                <td class="px-6 py-3.5 font-semibold text-slatex-900">Georeferenced Orthomosaics</td>
+                <td class="px-6 py-3.5 font-mono text-xs text-brand-steel">GeoTIFF, COG, PMTiles, KML/KMZ</td>
+                <td class="px-6 py-3.5">True-scale visual base maps for site layout, encroachment &amp; RoW verification</td>
+              </tr>
+              <tr class="hover:bg-slatex-50">
+                <td class="px-6 py-3.5 font-semibold text-slatex-900">Elevation &amp; CAD Contours</td>
+                <td class="px-6 py-3.5 font-mono text-xs text-brand-steel">DTM/DSM GeoTIFF, AutoCAD DXF/DWG, SHP</td>
+                <td class="px-6 py-3.5">Earthwork cut/fill calculations, drainage planning, slope &amp; gradient profiles</td>
+              </tr>
+              <tr class="hover:bg-slatex-50">
+                <td class="px-6 py-3.5 font-semibold text-slatex-900">3D Point Clouds &amp; Meshes</td>
+                <td class="px-6 py-3.5 font-mono text-xs text-brand-steel">LAS, LAZ, PLY, GLB/GLTF, OBJ</td>
+                <td class="px-6 py-3.5">Volumetric stockpile audits, quarry bench checks &amp; structural inspection</td>
+              </tr>
+              <tr class="hover:bg-slatex-50">
+                <td class="px-6 py-3.5 font-semibold text-slatex-900">AI &amp; Statutory GIS Reports</td>
+                <td class="px-6 py-3.5 font-mono text-xs text-brand-steel">GeoJSON, Spatialite, PDF Audit Dossiers</td>
+                <td class="px-6 py-3.5">IBM/DGMS Rule 34A mining compliance, canopy counts &amp; asset inventories</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 4: COMPETENCIES & CREDENTIALS ================= -->
+    <section id="credentials" class="py-16 border-b border-slatex-200">
+      <div class="mb-10">
+        <div class="font-mono text-xs uppercase tracking-widest text-brand-steel font-semibold mb-1.5">
+          04 // Engineering Stack &amp; Statutory Accreditations
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slatex-900 tracking-tight">
+          Technical Competency &amp; Aviation Credentials
+        </h2>
+        <p class="text-slatex-600 text-sm sm:text-base mt-2 max-w-3xl">
+          Over 5+ years of operational UAV survey flight hours, dense LiDAR and photogrammetry processing, geodetic baseline computation, and full-stack Web-GIS deployment.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="bg-white border border-slatex-200 rounded-xl p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-lg bg-sky-50 border border-sky-200 text-brand-steel flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined">filter_drama</span>
+          </div>
+          <h3 class="font-display text-base font-bold text-slatex-900 mb-2">Photogrammetry &amp; LiDAR</h3>
+          <p class="text-sm text-slatex-600 mb-4 leading-relaxed">
+            Dense point cloud classification, aerial triangulation, bare-earth DTM extraction, and photorealistic 3D textured mesh generation.
+          </p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-slatex-100 text-slatex-700">Agisoft Metashape</span>
+            <span class="px-2 py-0.5 rounded bg-slatex-100 text-slatex-700">Pix4Dmapper</span>
+            <span class="px-2 py-0.5 rounded bg-slatex-100 text-slatex-700">CloudCompare</span>
+            <span class="px-2 py-0.5 rounded bg-slatex-100 text-slatex-700">PDAL / LAS</span>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slatex-200 rounded-xl p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-lg bg-teal-50 border border-teal-200 text-brand-teal flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined">public</span>
+          </div>
+          <h3 class="font-display text-base font-bold text-slatex-900 mb-2">GIS, WebGL &amp; Remote Sensing</h3>
+          <p class="text-sm text-slatex-600 mb-4 leading-relaxed">
+            Enterprise spatial databases, LULC temporal monitoring, NDVI/NDRE crop stress mapping, and custom Web-GIS viewers.
+          </p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-slatex-100 text-slatex-700">ArcGIS Pro</span>
+            <span class="px-2 py-0.5 rounded bg-slatex-100 text-slatex-700">QGIS</span>
+            <span class="px-2 py-0.5 rounded bg-slatex-100 text-slatex-700">Global Mapper</span>
+            <span class="px-2 py-0.5 rounded bg-slatex-100 text-slatex-700">Three.js / MapLibre</span>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slatex-200 rounded-xl p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-lg bg-amber-50 border border-amber-200 text-brand-ochre flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined">explore</span>
+          </div>
+          <h3 class="font-display text-base font-bold text-slatex-900 mb-2">Geodesy &amp; Ground Control</h3>
+          <p class="text-sm text-slatex-600 mb-4 leading-relaxed">
+            Dual-frequency DGPS baseline processing, RTK/PPK ground control networks, cadastral lease audits, and highway corridor alignments.
+          </p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-slatex-100 text-slatex-700">DGPS RTK/PPK</span>
+            <span class="px-2 py-0.5 rounded bg-slatex-100 text-slatex-700">GCP QA/QC</span>
+            <span class="px-2 py-0.5 rounded bg-slatex-100 text-slatex-700">IBM Rule 34A</span>
+            <span class="px-2 py-0.5 rounded bg-slatex-100 text-slatex-700">Cut/Fill Volumetrics</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statutory Licenses -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white border border-slatex-200 rounded-xl p-5 flex items-start gap-3.5">
+          <span class="material-symbols-outlined text-brand-steel text-[26px] mt-0.5">flight</span>
+          <div>
+            <div class="font-display font-bold text-sm text-slatex-900">DGCA Remote Pilot License</div>
+            <div class="text-xs text-slatex-600 mt-0.5">Small Category UAS (Govt. of India)</div>
+            <div class="font-mono text-[10px] text-brand-teal font-semibold mt-1.5 uppercase">Verified Pilot-in-Command</div>
+          </div>
+        </div>
+        <div class="bg-white border border-slatex-200 rounded-xl p-5 flex items-start gap-3.5">
+          <span class="material-symbols-outlined text-brand-teal text-[26px] mt-0.5">military_tech</span>
+          <div>
+            <div class="font-display font-bold text-sm text-slatex-900">ideaForge Q6 Certified Pilot</div>
+            <div class="text-xs text-slatex-600 mt-0.5">Tactical Survey &amp; Mapping UAV Platform</div>
+            <div class="font-mono text-[10px] text-slatex-600 font-semibold mt-1.5 uppercase">Series: Q6 Tactical</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 5: CONTACT & PROJECT INQUIRY ================= -->
+    <section id="contact" class="py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Operational Coverage & Direct Scope Selector -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-widest text-brand-steel font-semibold mb-1.5">
+              05 // Direct Field Mobilization
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slatex-900 tracking-tight">
+              Commission a Survey or Spatial Portal
+            </h2>
+            <p class="text-slatex-600 text-sm sm:text-base mt-2 leading-relaxed">
+              Rapid mobilization across Assam, Meghalaya, Arunachal Pradesh, Nagaland, Mizoram, and Tripura for mining leases, tea estates, civil EPC corridors, and heritage documentation.
+            </p>
+          </div>
+
+          <div class="bg-white border border-slatex-200 rounded-xl p-5 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-slatex-100 flex items-center justify-center text-brand-teal">
+                <span class="material-symbols-outlined text-[19px]">call</span>
+              </div>
+              <div>
+                <div class="text-[11px] font-mono uppercase text-slatex-600">Direct Phone / WhatsApp</div>
+                <a href="tel:+919365410250" class="font-semibold text-slatex-900 hover:text-brand-steel">+91 9365410250</a>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-slatex-100 flex items-center justify-center text-brand-steel">
+                <span class="material-symbols-outlined text-[19px]">location_on</span>
+              </div>
+              <div>
+                <div class="text-[11px] font-mono uppercase text-slatex-600">Operational Base</div>
+                <div class="font-semibold text-slatex-900">Guwahati &amp; Dibrugarh, Assam (NE India)</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-slatex-100 flex items-center justify-center text-slatex-800">
+                <span class="material-symbols-outlined text-[19px]">code</span>
+              </div>
+              <div>
+                <div class="text-[11px] font-mono uppercase text-slatex-600">Open-Source GIS Repositories</div>
+                <a href="https://github.com/Rituraj21188" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-steel hover:underline">github.com/Rituraj21188</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Scope Helper -->
+          <div class="bg-slatex-100 border border-slatex-200 rounded-xl p-5">
+            <div class="font-mono text-[11px] uppercase tracking-wider font-semibold text-slatex-700 mb-2">
+              Quick Deliverable Selector
+            </div>
+            <p class="text-xs text-slatex-600 mb-3">Click an industry vertical to pre-fill recommended deliverables in the inquiry form:</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="prefillScope('mining')" class="px-3 py-1.5 rounded-lg bg-white border border-slatex-300 text-xs font-medium text-slatex-800 hover:border-slatex-900 transition-colors">Mining (IBM Rule 34A)</button>
+              <button type="button" onclick="prefillScope('tea')" class="px-3 py-1.5 rounded-lg bg-white border border-slatex-300 text-xs font-medium text-slatex-800 hover:border-slatex-900 transition-colors">Tea Estate / Forestry</button>
+              <button type="button" onclick="prefillScope('civil')" class="px-3 py-1.5 rounded-lg bg-white border border-slatex-300 text-xs font-medium text-slatex-800 hover:border-slatex-900 transition-colors">Highway / Earthwork</button>
+              <button type="button" onclick="prefillScope('heritage')" class="px-3 py-1.5 rounded-lg bg-white border border-slatex-300 text-xs font-medium text-slatex-800 hover:border-slatex-900 transition-colors">Heritage / 3D Twin</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Clean Inquiry Form -->
+        <div class="lg:col-span-7 bg-white border border-slatex-200 rounded-xl p-6 sm:p-8 shadow-sm">
+          <h3 class="font-display text-xl font-bold text-slatex-900 mb-1">Request Survey Proposal or Live Walkthrough</h3>
+          <p class="text-sm text-slatex-600 mb-6">Share your site location, approximate area (Ha / km), and required outputs.</p>
+
+          <form action="https://formspree.io/f/mbgjaooo" method="POST" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inq-name" class="block text-xs font-semibold text-slatex-700 mb-1.5">Name / Organization *</label>
+                <input id="inq-name" name="name" type="text" required placeholder="e.g. Project Director / Lead Engineer"
+                  class="w-full rounded-lg border-slatex-300 text-sm text-slatex-900 placeholder:text-slate-400 focus:border-brand-steel focus:ring-brand-steel" />
+              </div>
+              <div>
+                <label for="inq-email" class="block text-xs font-semibold text-slatex-700 mb-1.5">Email Address *</label>
+                <input id="inq-email" name="_replyto" type="email" required placeholder="name@organization.com"
+                  class="w-full rounded-lg border-slatex-300 text-sm text-slatex-900 placeholder:text-slate-400 focus:border-brand-steel focus:ring-brand-steel" />
+              </div>
+            </div>
+            <div>
+              <label for="inq-message" class="block text-xs font-semibold text-slatex-700 mb-1.5">Project Scope &amp; Deliverables *</label>
+              <textarea id="inq-message" name="message" rows="5" required placeholder="Provide location (District/State), survey extent (Ha or km), terrain profile, and target deliverables (Orthomosaic, DTM, 3D Point Cloud, Web-GIS portal)..."
+                class="w-full rounded-lg border-slatex-300 text-sm text-slatex-900 placeholder:text-slate-400 focus:border-brand-steel focus:ring-brand-steel resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-slatex-900 hover:bg-slatex-800 text-white text-sm font-semibold transition-colors">
+              <span>Send Survey Inquiry</span>
+              <span class="material-symbols-outlined text-[18px]">send</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-slatex-900 text-slate-400 border-t border-slatex-800 py-10 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+        <span class="font-display font-bold text-sm text-white tracking-wide">RITURAJ GOGOI</span>
+        <span class="hidden sm:inline text-slate-600">&bull;</span>
+        <span>&copy; 2026 Northeast India Aerial Surveying, LiDAR &amp; Web-GIS Engineering.</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 font-mono">
+        <a href="#demos" class="hover:text-white transition-colors">GIS Demos</a>
+        <a href="#gallery" class="hover:text-white transition-colors">Snapshots</a>
+        <a href="#capabilities" class="hover:text-white transition-colors">Capabilities</a>
+        <a href="https://github.com/Rituraj21188" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= DUAL-MODE THEATER MODAL (VIDEO DEMO + LIVE APP) ================= -->
+  <div id="demo-modal" class="modal-overlay fixed inset-0 z-50 bg-slatex-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div id="demo-dialog" class="modal-dialog w-full max-w-6xl h-[86vh] bg-slatex-900 border border-white/15 rounded-xl shadow-2xl flex flex-col overflow-hidden text-white">
+      <!-- Modal Top Bar -->
+      <div class="px-4 sm:px-5 py-3 bg-slatex-950 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 flex-shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
+          <div class="min-w-0">
+            <h3 id="modal-title" class="font-display font-bold text-sm sm:text-base text-white truncate">GIS Demo</h3>
+            <p id="modal-subtitle" class="font-mono text-[11px] text-slate-400 truncate"></p>
+          </div>
+        </div>
+
         <div class="flex items-center gap-2">
-          <button onclick="toggleMaximizeWindow()" class="w-8 h-8 rounded flex items-center justify-center text-slate-400 hover:text-neon-cyan transition-colors" title="Maximize Window">
-            <span id="window-maximize-icon" class="material-symbols-outlined text-[18px]">crop_square</span>
+          <!-- Mode Switcher -->
+          <div class="inline-flex rounded-lg bg-slatex-900 border border-white/15 p-0.5 text-xs font-medium">
+            <button id="tab-video" onclick="switchModalMode('video')" class="px-3 py-1.5 rounded-md bg-sky-600 text-white transition-colors flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[15px]">play_circle</span>
+              <span>Video Demo</span>
+            </button>
+            <button id="tab-live" onclick="switchModalMode('live')" class="px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition-colors flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[15px]">deployed_code</span>
+              <span>Live Interactive App</span>
+            </button>
+          </div>
+
+          <a id="modal-ext-link" href="#" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors" title="Open Live App in New Tab">
+            <span class="material-symbols-outlined text-[17px]">open_in_new</span>
+          </a>
+          <button onclick="toggleModalMaximize()" class="w-8 h-8 rounded-lg border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors" title="Maximize">
+            <span id="modal-max-icon" class="material-symbols-outlined text-[17px]">open_in_full</span>
           </button>
-          <button onclick="closeSpatialWindow()" class="w-8 h-8 rounded flex items-center justify-center text-slate-400 hover:text-white hover:bg-neon-pink transition-all" title="Terminate Session">
-            <span class="material-symbols-outlined text-[20px]">close</span>
+          <button onclick="closeDemoModal()" class="w-8 h-8 rounded-lg border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:bg-rose-600/80 transition-colors" title="Close">
+            <span class="material-symbols-outlined text-[18px]">close</span>
           </button>
         </div>
       </div>
 
-      <!-- Iframe Display Container -->
-      <div class="relative flex-1 w-full bg-black overflow-hidden">
-        <div id="spatial-loader" class="absolute inset-0 bg-cyber-dark flex flex-col items-center justify-center gap-3 text-neon-cyan font-cyber-mono text-xs z-10">
-          <div class="w-10 h-10 border-2 border-neon-cyan/20 border-t-neon-cyan rounded-full animate-spin shadow-[0_0_15px_#00f3ff]"></div>
-          <span class="tracking-widest uppercase animate-pulse">STREAMING_SPATIAL_GEOMETRY // 100% DECRYPTED...</span>
+      <!-- Modal Content Stage -->
+      <div class="relative flex-1 bg-black flex items-center justify-center overflow-hidden">
+        <!-- Video View -->
+        <div id="modal-video-pane" class="w-full h-full flex flex-col items-center justify-center p-2 sm:p-4">
+          <video id="modal-video" controls autoplay loop muted playsinline class="max-w-full max-h-full rounded-lg shadow-xl bg-slatex-950"></video>
+          <img id="modal-still-fallback" alt="GIS Snapshot" class="hidden max-w-full max-h-full object-contain rounded-lg shadow-xl" />
         </div>
-        <iframe id="spatial-iframe" class="w-full h-full border-0 block bg-cyber-dark" allowfullscreen></iframe>
+
+        <!-- Live Iframe View -->
+        <div id="modal-live-pane" class="hidden relative w-full h-full">
+          <div id="modal-loader" class="absolute inset-0 bg-slatex-950 flex flex-col items-center justify-center gap-3 text-slate-300 font-mono text-xs z-10">
+            <div class="w-8 h-8 border-2 border-white/15 border-t-sky-500 rounded-full animate-spin"></div>
+            <span>Loading interactive Web-GIS viewport...</span>
+          </div>
+          <iframe id="modal-iframe" class="w-full h-full border-0 bg-slatex-950" allowfullscreen></iframe>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ================= HERO SECTION & THREE.JS LIDAR HUD ================= -->
-  <main class="relative z-10 pt-24 pb-16 px-4 md:px-10 max-w-[1480px] mx-auto">
-    <div class="flex flex-col gap-6 mt-2 mb-16">
-      
-      <!-- Cyber Telemetry Ribbon -->
-      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-cyber-border/40 pb-3 font-cyber-mono text-xs">
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex items-center px-2.5 py-0.5 cyber-clip-sm border border-neon-green/60 bg-neon-green/10 text-neon-green shadow-[0_0_10px_rgba(0,255,102,0.2)]">
-            <span class="w-1.5 h-1.5 rounded-full bg-neon-green mr-2 animate-ping"></span>
-            SYS_ONLINE // RTK_LOCK: 24 SATS
-          </span>
-          <span class="text-slate-400 hidden sm:inline">
-            NODE_ASSAM_46N • EPSG:32646 (WGS 84 / UTM ZONE 46N)
-          </span>
+  <!-- ================= HIGH-RES GALLERY LIGHTBOX ================= -->
+  <div id="lightbox-modal" class="modal-overlay fixed inset-0 z-50 bg-slatex-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-dialog relative max-w-5xl w-full bg-slatex-900 border border-white/15 rounded-xl overflow-hidden shadow-2xl text-white">
+      <div class="px-4 py-3 bg-slatex-950 border-b border-white/10 flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <div id="lb-title" class="font-display font-bold text-sm sm:text-base truncate"></div>
+          <div id="lb-caption" class="text-xs text-slate-400 truncate"></div>
         </div>
-        <div class="flex items-center gap-4 text-slate-400">
-          <span class="text-neon-cyan">LAT: 26°55'32" N</span>
-          <span class="text-cyber-border">/</span>
-          <span class="text-neon-pink">LON: 94°54'44" E</span>
-          <span class="text-cyber-border">/</span>
-          <span class="text-neon-green font-bold">PDOP: 0.94</span>
-        </div>
-      </div>
-
-      <!-- Main Cyber Headline Stack -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-        <div class="lg:col-span-8 flex flex-col gap-3">
-          <div class="flex items-center gap-2 font-cyber-mono text-xs text-neon-cyan tracking-widest uppercase">
-            <span class="w-2 h-2 bg-neon-pink inline-block animate-pulse"></span>
-            SPATIAL COGNITION // UAV &amp; LIDAR ARCHITECT
-          </div>
-          <h1 class="font-cyber-display text-4xl sm:text-6xl lg:text-7xl text-white uppercase tracking-wider font-black">
-            RITURAJ <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan via-neon-pink to-neon-yellow text-glow-cyan">GOGOI</span>
-          </h1>
-          <p class="font-cyber-ui text-base md:text-xl text-slate-300 max-w-3xl leading-relaxed">
-            Architecting millimeter-accurate aerial point clouds, high-density LiDAR terrain envelopes, and algorithmic GIS environments. Bridging tactical aerial survey ops with real-time WebGL engines and AI computer vision.
-          </p>
-        </div>
-
-        <!-- Quick Telemetry Action Cluster -->
-        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-end">
-          <button onclick="launchSpatialWindow('church')" class="h-12 px-5 cyber-clip bg-gradient-to-r from-neon-cyan to-blue-600 text-black font-cyber-display text-xs font-black tracking-wider flex items-center justify-between hover:scale-[1.02] transition-all glow-cyan">
-            <span class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-[18px]">view_in_ar</span>
-              INITIALIZE 3D POINT CLOUD
-            </span>
-            <span class="material-symbols-outlined text-[18px]">bolt</span>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button id="lb-launch-btn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-semibold text-white transition-colors">
+            Open Live App
           </button>
-          <a class="h-11 px-4 cyber-clip border border-neon-yellow/60 bg-neon-yellow/10 text-neon-yellow hover:bg-neon-yellow hover:text-black font-cyber-mono text-xs font-semibold flex items-center justify-between transition-all" href="#unesco">
-            <span class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-[16px]">account_balance</span>
-              UNESCO DOSSIER RECON
-            </span>
-            <span class="material-symbols-outlined text-[16px]">terminal</span>
-          </a>
-          <a class="h-11 px-4 cyber-clip border border-neon-green/60 bg-neon-green/10 text-neon-green hover:bg-neon-green hover:text-black font-cyber-mono text-xs font-semibold flex items-center justify-between transition-all" href="#credentials">
-            <span class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-[16px]">verified</span>
-              DGCA AVIONICS CLEARANCE
-            </span>
-            <span class="material-symbols-outlined text-[16px]">flight</span>
-          </a>
+          <button onclick="closeLightbox()" class="w-8 h-8 rounded-lg border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
         </div>
       </div>
-
-      <!-- ================= 3D VIEWPORT WITH INTERACTIVE AVIONICS HUD ================= -->
-      <div class="relative mt-2 p-[2px] bg-gradient-to-r from-neon-cyan via-neon-pink to-neon-green rounded-xl shadow-[0_0_35px_rgba(0,243,255,0.2)]">
-        <div class="relative w-full rounded-xl overflow-hidden bg-cyber-dark border border-cyber-border">
-          
-          <!-- THREE.JS 3D SCENE CONTAINER -->
-          <div id="threejs-hero-container" class="w-full h-[540px] relative block"></div>
-          
-          <!-- Top-Left Avionics HUD Overlay -->
-          <div class="absolute top-4 left-4 z-10 flex flex-col gap-2 pointer-events-none">
-            <div class="bg-cyber-card/90 backdrop-blur-md p-3.5 cyber-clip-sm border-l-2 border-neon-cyan pointer-events-auto shadow-2xl max-w-xs font-cyber-mono">
-              <div class="flex items-center justify-between border-b border-cyber-border pb-1.5 mb-2">
-                <span class="text-[11px] text-neon-cyan flex items-center gap-1.5 font-bold tracking-wider">
-                  <span class="material-symbols-outlined text-[14px]">flight_takeoff</span>
-                  UAV_TELEMETRY // LIVE
-                </span>
-                <span class="text-[9px] text-neon-green px-1.5 py-0.2 rounded bg-neon-green/15 border border-neon-green/40">ACTIVE</span>
-              </div>
-              <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
-                <div class="text-slate-400">MISSION_PROFILE:</div>
-                <div class="text-white text-right font-medium">LIDAR_SCAN</div>
-                <div class="text-slate-400">ALTITUDE_AGL:</div>
-                <div class="text-neon-cyan text-right font-bold">120.0 m</div>
-                <div class="text-slate-400">GROUND_SPEED:</div>
-                <div class="text-white text-right font-medium">11.4 m/s</div>
-                <div class="text-slate-400">CELL_POWER:</div>
-                <div class="text-neon-green text-right font-bold">88% (24.2V)</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Top-Right Photogrammetry & LiDAR Metrics HUD -->
-          <div class="absolute top-4 right-4 z-10 flex flex-col items-end gap-2 pointer-events-none">
-            <div class="bg-cyber-card/90 backdrop-blur-md p-3.5 cyber-clip-sm border-r-2 border-neon-pink pointer-events-auto shadow-2xl font-cyber-mono">
-              <div class="flex items-center justify-between border-b border-cyber-border pb-1.5 mb-2 gap-4">
-                <span class="text-[11px] text-neon-yellow flex items-center gap-1 font-bold tracking-wider">
-                  <span class="material-symbols-outlined text-[14px]">grain</span>
-                  POINT STREAM RATE
-                </span>
-                <span class="text-xs text-neon-cyan font-bold">4,800 pts/sec</span>
-              </div>
-              <div class="flex flex-col gap-1 text-xs text-right">
-                <div class="flex justify-between gap-6">
-                  <span class="text-slate-400">GSD_TARGET:</span>
-                  <span class="text-neon-green font-bold">&lt; 2.4 cm/px</span>
-                </div>
-                <div class="flex justify-between gap-6">
-                  <span class="text-slate-400">RTK_SOLUTION:</span>
-                  <span class="text-white">FIXED_CARRIER</span>
-                </div>
-                <div class="flex justify-between gap-6">
-                  <span class="text-slate-400">FORWARD_OVERLAP:</span>
-                  <span class="text-neon-cyan">80% / 75%</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom Viewport Interactive Control Bar -->
-          <div class="absolute bottom-4 left-4 right-4 z-10 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
-            <div class="flex items-center gap-1.5 bg-cyber-dark/95 backdrop-blur-md p-1.5 cyber-clip-sm border border-cyber-border pointer-events-auto shadow-2xl font-cyber-mono">
-              <button id="btn-cam-nadir" class="px-3 py-1 rounded text-slate-400 hover:text-neon-cyan text-[11px] flex items-center gap-1 transition-all">
-                <span class="material-symbols-outlined text-[14px]">view_in_ar</span>
-                <span>NADIR 90°</span>
-              </button>
-              <button id="btn-cam-iso" class="px-3 py-1 rounded bg-neon-cyan text-black font-bold text-[11px] flex items-center gap-1 transition-all glow-cyan">
-                <span class="material-symbols-outlined text-[14px]">3d_rotation</span>
-                <span>ISO 45°</span>
-              </button>
-              <button id="btn-cam-orbit" class="px-3 py-1 rounded text-slate-400 hover:text-neon-cyan text-[11px] flex items-center gap-1 transition-all">
-                <span class="material-symbols-outlined text-[14px]">adjust</span>
-                <span>ORBIT DRONE</span>
-              </button>
-              <button id="btn-cam-wire" class="px-3 py-1 rounded text-slate-400 hover:text-neon-pink text-[11px] flex items-center gap-1 transition-all">
-                <span class="material-symbols-outlined text-[14px]">grid_4x4</span>
-                <span id="label-wire-mode">RGB / WIRE</span>
-              </button>
-            </div>
-
-            <!-- Compass / Orientation Indicator -->
-            <div class="bg-cyber-dark/95 backdrop-blur-md px-3.5 py-1.5 cyber-clip-sm border border-cyber-border pointer-events-auto flex items-center gap-3 font-cyber-mono text-xs">
-              <div class="flex items-center gap-1 text-neon-cyan font-bold">
-                <span class="material-symbols-outlined text-[16px]">navigation</span>
-                <span id="heading-readout">BEARING: 042° NNE</span>
-              </div>
-              <div class="w-px h-3 bg-cyber-border"></div>
-              <div class="text-neon-green">STREAM_STABLE</div>
-            </div>
-          </div>
-
-        </div>
+      <div class="relative bg-black flex items-center justify-center max-h-[75vh]">
+        <img id="lb-img" src="" alt="" class="max-h-[75vh] w-auto object-contain" />
+        <button onclick="stepLightbox(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slatex-900/80 border border-white/20 text-white hover:bg-slatex-800 flex items-center justify-center">
+          <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+        <button onclick="stepLightbox(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slatex-900/80 border border-white/20 text-white hover:bg-slatex-800 flex items-center justify-center">
+          <span class="material-symbols-outlined">chevron_right</span>
+        </button>
       </div>
     </div>
+  </div>
 
-    <!-- ================= SPATIAL DEMOS BENTO SECTION ================= -->
-    <section class="pt-12 pb-20 border-t border-cyber-border/40" id="work">
-      <div class="text-center max-w-2xl mx-auto mb-12 flex flex-col items-center">
-        <div class="font-cyber-mono text-xs text-neon-cyan tracking-widest uppercase mb-1">
-          // DEPLOYED SPATIAL ENGINES
-        </div>
-        <h2 class="font-cyber-display text-3xl md:text-5xl uppercase text-white tracking-wider font-extrabold text-glow-cyan">
-          SPATIAL APPS MATRIX
-        </h2>
-        <p class="font-cyber-ui text-base md:text-lg text-slate-400 mt-2">
-          Direct in-viewport photogrammetric inspection engines: rule compliance monitors, point clouds, and AI canopy detectors.
-        </p>
-      </div>
-
-      <!-- Bento Grid (6 Spatial Apps) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- CARD 1: Mine Site Sentinel -->
-        <article class="flex flex-col cyber-clip bg-cyber-card backdrop-blur-md border border-cyber-border hover:border-neon-cyan transition-all duration-300 group hover:shadow-[0_0_30px_rgba(0,243,255,0.25)]">
-          <div class="relative h-48 bg-gradient-to-b from-neon-cyan/20 to-cyber-dark flex items-center justify-center border-b border-cyber-border/60 overflow-hidden">
-            <div class="absolute inset-0 cyber-grid opacity-40"></div>
-            <div class="absolute top-3 left-3 z-10">
-              <span class="font-cyber-mono text-[10px] uppercase px-2 py-0.5 cyber-clip-sm bg-cyber-dark/90 border border-neon-cyan text-neon-cyan">
-                2D GIS &amp; RASTER
-              </span>
-            </div>
-            <div class="relative flex flex-col items-center justify-center text-neon-cyan group-hover:scale-110 transition-transform duration-300">
-              <span class="material-symbols-outlined text-[64px]">terrain</span>
-              <span class="font-cyber-mono text-[10px] tracking-widest text-slate-400 mt-1">ORTHO_LAYER // DSM</span>
-            </div>
-            <div class="absolute bottom-2 right-3 font-cyber-mono text-[10px] text-neon-cyan bg-cyber-dark/90 px-2 py-0.5 border border-cyber-border">
-              RES: 4.8 CM/PX
-            </div>
-          </div>
-          <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-            <div>
-              <h3 class="font-cyber-display text-lg text-white group-hover:text-neon-cyan transition-colors font-bold">
-                Mine Site Sentinel | Rule 34A Engine
-              </h3>
-              <p class="font-cyber-ui text-sm text-slate-400 mt-2 leading-relaxed">
-                Opencast mine inspection deck. Retains interactive DSM/DTM opacity sliders, sub-5 cm RGB orthomosaics, cadastral boundary vectors, and DGCA/IBM Rule 34A compliance tools.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-cyber-border/40 font-cyber-mono text-[10px]">
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-cyber-border text-slate-300">Rule 34A</span>
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-cyber-border text-slate-300">DSM/DTM</span>
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-cyber-border text-slate-300">Cadastral Vector</span>
-            </div>
-            <div class="flex items-center gap-2 pt-2">
-              <button onclick="launchSpatialWindow('mine')" class="flex-1 h-11 px-4 cyber-clip-sm bg-neon-cyan text-black font-cyber-display text-xs font-bold flex items-center justify-center gap-2 hover:bg-white transition-all glow-cyan">
-                <span class="material-symbols-outlined text-[16px]">play_arrow</span>
-                <span>LAUNCH ENGINE</span>
-              </button>
-              <button onclick="launchSpatialWindow('mine')" class="w-11 h-11 cyber-clip-sm border border-cyber-border bg-cyber-dark hover:border-neon-cyan flex items-center justify-center text-neon-cyan transition-colors" title="Inspect In Window">
-                <span class="material-symbols-outlined text-[18px]">open_in_full</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- CARD 2: Tea Plantation Sentinel -->
-        <article class="flex flex-col cyber-clip bg-cyber-card backdrop-blur-md border border-neon-purple/40 hover:border-neon-purple transition-all duration-300 group hover:shadow-[0_0_30px_rgba(168,85,247,0.25)]">
-          <div class="relative h-48 bg-gradient-to-b from-neon-purple/25 to-cyber-dark flex items-center justify-center border-b border-cyber-border/60 overflow-hidden">
-            <div class="absolute inset-0 cyber-grid opacity-40"></div>
-            <div class="absolute top-3 left-3 z-10">
-              <span class="font-cyber-mono text-[10px] uppercase px-2 py-0.5 cyber-clip-sm bg-cyber-dark/90 border border-neon-purple text-neon-purple">
-                AGRI-SPATIAL ANALYTICS
-              </span>
-            </div>
-            <div class="relative flex flex-col items-center justify-center text-neon-purple group-hover:scale-110 transition-transform duration-300">
-              <span class="material-symbols-outlined text-[64px]">park</span>
-              <span class="font-cyber-mono text-[10px] tracking-widest text-slate-400 mt-1">CANOPY_DENSITY // DLR</span>
-            </div>
-            <div class="absolute bottom-2 right-3 font-cyber-mono text-[10px] text-neon-purple bg-cyber-dark/90 px-2 py-0.5 border border-neon-purple/40">
-              UNIT: BIGHA-KATHA
-            </div>
-          </div>
-          <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-            <div>
-              <h3 class="font-cyber-display text-lg text-white group-hover:text-neon-purple transition-colors font-bold">
-                Tea Plantation Sentinel | Garden AI
-              </h3>
-              <p class="font-cyber-ui text-sm text-slate-400 mt-2 leading-relaxed">
-                Direct tea estate inspection deck. Features native Assam DLR (Bigha-Katha-Lessa) / Ha / Acre unit selector, individual tree count readout, empty infill patch toggling, and live alpha sliders.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-cyber-border/40 font-cyber-mono text-[10px]">
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-neon-purple/30 text-slate-300">Crown AI</span>
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-neon-purple/30 text-slate-300">Assam DLR</span>
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-neon-purple/30 text-slate-300">Infill Mapping</span>
-            </div>
-            <div class="flex items-center gap-2 pt-2">
-              <button onclick="launchSpatialWindow('tea')" class="flex-1 h-11 px-4 cyber-clip-sm bg-neon-purple text-white font-cyber-display text-xs font-bold flex items-center justify-center gap-2 hover:bg-neon-purple/80 transition-all shadow-[0_0_15px_#a855f7]">
-                <span class="material-symbols-outlined text-[16px]">play_arrow</span>
-                <span>LAUNCH ENGINE</span>
-              </button>
-              <button onclick="launchSpatialWindow('tea')" class="w-11 h-11 cyber-clip-sm border border-cyber-border bg-cyber-dark hover:border-neon-purple flex items-center justify-center text-neon-purple transition-colors" title="Inspect In Window">
-                <span class="material-symbols-outlined text-[18px]">open_in_full</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- CARD 3: 2D Boundary & 3D Spatial Point Cloud -->
-        <article class="flex flex-col cyber-clip bg-cyber-card backdrop-blur-md border border-neon-green/40 hover:border-neon-green transition-all duration-300 group hover:shadow-[0_0_30px_rgba(0,255,102,0.25)]">
-          <div class="relative h-48 bg-gradient-to-b from-neon-green/20 to-cyber-dark flex items-center justify-center border-b border-cyber-border/60 overflow-hidden">
-            <div class="absolute inset-0 cyber-grid opacity-40"></div>
-            <div class="absolute top-3 left-3 z-10">
-              <span class="font-cyber-mono text-[10px] uppercase px-2 py-0.5 cyber-clip-sm bg-cyber-dark/90 border border-neon-green text-neon-green">
-                3D POINT CLOUD &amp; MESH
-              </span>
-            </div>
-            <div class="relative flex flex-col items-center justify-center text-neon-green group-hover:scale-110 transition-transform duration-300">
-              <span class="material-symbols-outlined text-[64px]">grain</span>
-              <span class="font-cyber-mono text-[10px] tracking-widest text-slate-400 mt-1">DUAL_SPACE // POTREE</span>
-            </div>
-            <div class="absolute bottom-2 right-3 font-cyber-mono text-[10px] text-neon-green bg-cyber-dark/90 px-2 py-0.5 border border-neon-green/40">
-              OCTREE ENGINE
-            </div>
-          </div>
-          <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-            <div>
-              <h3 class="font-cyber-display text-lg text-white group-hover:text-neon-green transition-colors font-bold">
-                2D Boundary &amp; 3D Point Cloud Deck
-              </h3>
-              <p class="font-cyber-ui text-sm text-slate-400 mt-2 leading-relaxed">
-                Dual-space photogrammetry inspection tool. Real-time rendering of dense photogrammetric point clouds, camera angle controls, and terrain contour lines.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-cyber-border/40 font-cyber-mono text-[10px]">
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-neon-green/30 text-slate-300">Point Cloud</span>
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-neon-green/30 text-slate-300">Iso-Contours</span>
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-neon-green/30 text-slate-300">Dual Viewport</span>
-            </div>
-            <div class="flex items-center gap-2 pt-2">
-              <button onclick="launchSpatialWindow('3d')" class="flex-1 h-11 px-4 cyber-clip-sm bg-neon-green text-black font-cyber-display text-xs font-bold flex items-center justify-center gap-2 hover:bg-white transition-all shadow-[0_0_15px_#00ff66]">
-                <span class="material-symbols-outlined text-[16px]">play_arrow</span>
-                <span>LAUNCH ENGINE</span>
-              </button>
-              <button onclick="launchSpatialWindow('3d')" class="w-11 h-11 cyber-clip-sm border border-cyber-border bg-cyber-dark hover:border-neon-green flex items-center justify-center text-neon-green transition-colors" title="Inspect In Window">
-                <span class="material-symbols-outlined text-[18px]">open_in_full</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- CARD 4: Heritage Church Structure -->
-        <article class="flex flex-col cyber-clip bg-cyber-card backdrop-blur-md border border-neon-yellow/40 hover:border-neon-yellow transition-all duration-300 group hover:shadow-[0_0_30px_rgba(255,230,0,0.25)]">
-          <div class="relative h-48 bg-gradient-to-b from-neon-yellow/20 to-cyber-dark flex items-center justify-center border-b border-cyber-border/60 overflow-hidden">
-            <div class="absolute inset-0 cyber-grid opacity-40"></div>
-            <div class="absolute top-3 left-3 z-10">
-              <span class="font-cyber-mono text-[10px] uppercase px-2 py-0.5 cyber-clip-sm bg-cyber-dark/90 border border-neon-yellow text-neon-yellow">
-                HERITAGE PHOTOGRAMMETRY
-              </span>
-            </div>
-            <div class="relative flex flex-col items-center justify-center text-neon-yellow group-hover:scale-110 transition-transform duration-300">
-              <span class="material-symbols-outlined text-[64px]">church</span>
-              <span class="font-cyber-mono text-[10px] tracking-widest text-slate-400 mt-1">ARCH_PRESERVATION // CM</span>
-            </div>
-            <div class="absolute bottom-2 right-3 font-cyber-mono text-[10px] text-neon-yellow bg-cyber-dark/90 px-2 py-0.5 border border-neon-yellow/40">
-              DEV: &lt; 8MM
-            </div>
-          </div>
-          <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-            <div>
-              <h3 class="font-cyber-display text-lg text-white group-hover:text-neon-yellow transition-colors font-bold">
-                Heritage Church | 3D Point Cloud
-              </h3>
-              <p class="font-cyber-ui text-sm text-slate-400 mt-2 leading-relaxed">
-                Centimeter-grade photogrammetric point cloud reconstruction of heritage architecture. Features real-time particle size sliders, viewport background tone switching, and orbit diagnostics.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-cyber-border/40 font-cyber-mono text-[10px]">
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-neon-yellow/30 text-slate-300">Photogrammetry</span>
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-neon-yellow/30 text-slate-300">Particle Tuning</span>
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-neon-yellow/30 text-slate-300">Orbit Matrix</span>
-            </div>
-            <div class="flex items-center gap-2 pt-2">
-              <button onclick="launchSpatialWindow('church')" class="flex-1 h-11 px-4 cyber-clip-sm bg-neon-yellow text-black font-cyber-display text-xs font-bold flex items-center justify-center gap-2 hover:bg-white transition-all shadow-[0_0_15px_#ffe600]">
-                <span class="material-symbols-outlined text-[16px]">play_arrow</span>
-                <span>LAUNCH ENGINE</span>
-              </button>
-              <button onclick="launchSpatialWindow('church')" class="w-11 h-11 cyber-clip-sm border border-cyber-border bg-cyber-dark hover:border-neon-yellow flex items-center justify-center text-neon-yellow transition-colors" title="Inspect In Window">
-                <span class="material-symbols-outlined text-[18px]">open_in_full</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- CARD 5: Textured 3D Mesh -->
-        <article class="flex flex-col cyber-clip bg-cyber-card backdrop-blur-md border border-cyber-border-pink hover:border-neon-pink transition-all duration-300 group hover:shadow-[0_0_30px_rgba(255,0,85,0.25)]">
-          <div class="relative h-48 bg-gradient-to-b from-neon-pink/20 to-cyber-dark flex items-center justify-center border-b border-cyber-border/60 overflow-hidden">
-            <div class="absolute inset-0 cyber-grid opacity-40"></div>
-            <div class="absolute top-3 left-3 z-10">
-              <span class="font-cyber-mono text-[10px] uppercase px-2 py-0.5 cyber-clip-sm bg-cyber-dark/90 border border-neon-pink text-neon-pink">
-                DIGITAL TWIN &amp; MESH
-              </span>
-            </div>
-            <div class="relative flex flex-col items-center justify-center text-neon-pink group-hover:scale-110 transition-transform duration-300">
-              <span class="material-symbols-outlined text-[64px]">view_in_ar</span>
-              <span class="font-cyber-mono text-[10px] tracking-widest text-slate-400 mt-1">GLTF_GLB // PBR</span>
-            </div>
-            <div class="absolute bottom-2 right-3 font-cyber-mono text-[10px] text-neon-pink bg-cyber-dark/90 px-2 py-0.5 border border-neon-pink/40">
-              4K TEX ATLAS
-            </div>
-          </div>
-          <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-            <div>
-              <h3 class="font-cyber-display text-lg text-white group-hover:text-neon-pink transition-colors font-bold">
-                Textured 3D Mesh Capture Viewer
-              </h3>
-              <p class="font-cyber-ui text-sm text-slate-400 mt-2 leading-relaxed">
-                Optimized interactive 3D model inspector with responsive touch controls, wireframe inspection, directional illumination, and high-resolution texture preservation.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-cyber-border/40 font-cyber-mono text-[10px]">
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-neon-pink/30 text-slate-300">RealityCapture</span>
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-neon-pink/30 text-slate-300">Three.js</span>
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-neon-pink/30 text-slate-300">Dynamic Lights</span>
-            </div>
-            <div class="flex items-center gap-2 pt-2">
-              <button onclick="launchSpatialWindow('model')" class="flex-1 h-11 px-4 cyber-clip-sm bg-neon-pink text-white font-cyber-display text-xs font-bold flex items-center justify-center gap-2 hover:bg-white hover:text-black transition-all glow-pink">
-                <span class="material-symbols-outlined text-[16px]">play_arrow</span>
-                <span>LAUNCH ENGINE</span>
-              </button>
-              <button onclick="launchSpatialWindow('model')" class="w-11 h-11 cyber-clip-sm border border-cyber-border bg-cyber-dark hover:border-neon-pink flex items-center justify-center text-neon-pink transition-colors" title="Inspect In Window">
-                <span class="material-symbols-outlined text-[18px]">open_in_full</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- CARD 6: DEM0 Terrain Elevation -->
-        <article class="flex flex-col cyber-clip bg-cyber-card backdrop-blur-md border border-cyan-400/40 hover:border-cyan-400 transition-all duration-300 group hover:shadow-[0_0_30px_rgba(0,243,255,0.25)]">
-          <div class="relative h-48 bg-gradient-to-b from-cyan-500/20 to-cyber-dark flex items-center justify-center border-b border-cyber-border/60 overflow-hidden">
-            <div class="absolute inset-0 cyber-grid opacity-40"></div>
-            <div class="absolute top-3 left-3 z-10">
-              <span class="font-cyber-mono text-[10px] uppercase px-2 py-0.5 cyber-clip-sm bg-cyber-dark/90 border border-cyan-400 text-cyan-400">
-                TOPOGRAPHIC DEM &amp; ELEVATION
-              </span>
-            </div>
-            <div class="relative flex flex-col items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform duration-300">
-              <span class="material-symbols-outlined text-[64px]">landscape</span>
-              <span class="font-cyber-mono text-[10px] tracking-widest text-slate-400 mt-1">SLOPE_HEATMAP // RUNOFF</span>
-            </div>
-            <div class="absolute bottom-2 right-3 font-cyber-mono text-[10px] text-cyan-400 bg-cyber-dark/90 px-2 py-0.5 border border-cyan-400/40">
-              GPU THROTTLED
-            </div>
-          </div>
-          <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-            <div>
-              <h3 class="font-cyber-display text-lg text-white group-hover:text-cyan-400 transition-colors font-bold">
-                DEM0 Terrain Elevation Point Cloud
-              </h3>
-              <p class="font-cyber-ui text-sm text-slate-400 mt-2 leading-relaxed">
-                Dense digital elevation surface point cloud tool for slope, runoff, and terrain relief analysis. Includes real-time point-budget throttling and background lighting toggles.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-cyber-border/40 font-cyber-mono text-[10px]">
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-cyan-400/30 text-slate-300">Elevation Heatmap</span>
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-cyan-400/30 text-slate-300">Runoff Simulation</span>
-              <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark border border-cyan-400/30 text-slate-300">Budget Control</span>
-            </div>
-            <div class="flex items-center gap-2 pt-2">
-              <button onclick="launchSpatialWindow('dem')" class="flex-1 h-11 px-4 cyber-clip-sm bg-cyan-400 text-black font-cyber-display text-xs font-bold flex items-center justify-center gap-2 hover:bg-white transition-all shadow-[0_0_15px_#00f3ff]">
-                <span class="material-symbols-outlined text-[16px]">play_arrow</span>
-                <span>LAUNCH ENGINE</span>
-              </button>
-              <button onclick="launchSpatialWindow('dem')" class="w-11 h-11 cyber-clip-sm border border-cyber-border bg-cyber-dark hover:border-cyan-400 flex items-center justify-center text-cyan-400 transition-colors" title="Inspect In Window">
-                <span class="material-symbols-outlined text-[18px]">open_in_full</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ================= HIGH-IMPACT FEATURE HIGHLIGHT: UNESCO & CARBON MRV ================= -->
-    <section class="py-12 border-t border-cyber-border/40" id="unesco">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        
-        <!-- Left UNESCO Feature Hero Card -->
-        <div class="lg:col-span-7 flex flex-col justify-between p-8 cyber-clip bg-cyber-card border border-neon-yellow/50 relative overflow-hidden shadow-[0_0_40px_rgba(255,230,0,0.12)]">
-          <div class="absolute -right-16 -top-16 w-64 h-64 bg-neon-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <span class="px-3 py-1 cyber-clip-sm bg-neon-yellow/15 border border-neon-yellow font-cyber-mono text-xs text-neon-yellow uppercase tracking-wider font-bold">
-                STATE ARCHAEOLOGY CONSULTANCY
-              </span>
-              <span class="font-cyber-mono text-xs text-slate-400">// GOVT. OF ASSAM</span>
-            </div>
-            <h3 class="font-cyber-display text-2xl sm:text-3xl text-white uppercase mb-3 font-bold text-glow-yellow">
-              UNESCO World Heritage Nomination Dossier — Charaideo Maidams
-            </h3>
-            <p class="font-cyber-ui text-base sm:text-lg text-slate-300 mb-6 leading-relaxed">
-              Served as <strong class="text-neon-cyan">Lead Individual Consultant for the Directorate of Archaeology (Govt. of Assam)</strong>, orchestrating sub-centimeter UAV photogrammetric reconstruction, geodetic baseline tie-ins, and high-fidelity micro-topographic DTM modeling to define the buffer and core heritage protection envelopes.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 cyber-clip-sm bg-cyber-dark/80 border border-cyber-border mb-6 font-cyber-mono">
-              <div>
-                <div class="text-[10px] text-slate-400 uppercase">SURVEY EXTENT</div>
-                <div class="font-cyber-display text-xl text-neon-yellow font-bold">578.4 Ha</div>
-                <div class="text-[10px] text-slate-400">Core + Buffer Area</div>
-              </div>
-              <div>
-                <div class="text-[10px] text-slate-400 uppercase">ELEVATION POSTING</div>
-                <div class="font-cyber-display text-xl text-neon-cyan font-bold">0.05 m</div>
-                <div class="text-[10px] text-slate-400">Micro-Relief Mounds</div>
-              </div>
-              <div>
-                <div class="text-[10px] text-slate-400 uppercase">FRAMEWORK</div>
-                <div class="font-cyber-display text-xl text-neon-green font-bold">ICOMOS</div>
-                <div class="text-[10px] text-slate-400">Annex Compliance</div>
-              </div>
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-cyber-border/40 font-cyber-mono text-xs">
-            <span class="text-slate-400">OUTPUT: Orthomosaics • Bare-Earth DTM • Cadastral Vectors</span>
-            <span class="text-neon-yellow flex items-center gap-1 font-bold">
-              <span class="material-symbols-outlined text-[16px]">verified</span>
-              INSCRIPTION SIGN-OFF
-            </span>
-          </div>
-        </div>
-
-        <!-- Right Carbon MRV & Ecosystem Card -->
-        <div class="lg:col-span-5 flex flex-col justify-between p-8 cyber-clip bg-cyber-card border border-neon-green/50 relative overflow-hidden shadow-[0_0_40px_rgba(0,255,102,0.12)]">
-          <div class="absolute -right-12 -bottom-12 w-56 h-56 bg-neon-green/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <span class="px-3 py-1 cyber-clip-sm bg-neon-green/15 border border-neon-green font-cyber-mono text-xs text-neon-green uppercase tracking-wider font-bold">
-                ECOLOGICAL SPATIAL PROTOCOL
-              </span>
-              <span class="font-cyber-mono text-xs text-slate-400">// NE INDIA</span>
-            </div>
-            <h3 class="font-cyber-display text-xl sm:text-2xl text-white uppercase mb-3 font-bold">
-              Carbon MRV &amp; Agroforestry Biomass Architecture
-            </h3>
-            <p class="font-cyber-ui text-sm sm:text-base text-slate-300 mb-6 leading-relaxed">
-              Operating across rainforest and tea plantation corridors, deploying enterprise GIS architectures aligned with <strong class="text-neon-green">Verra VCS standards</strong>. Integrating aerial LiDAR canopy penetration, automated tree crown delineation, and allometric biomass estimation.
-            </p>
-            <ul class="space-y-3 font-cyber-mono text-xs text-slate-300 mb-6">
-              <li class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-neon-green text-[16px]">check_circle</span>
-                <span>Individual Tree Crown Enumeration via Machine Learning</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-neon-green text-[16px]">check_circle</span>
-                <span>Canopy Height Models (CHM) via Drone LiDAR &amp; DTM Differencing</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-neon-green text-[16px]">check_circle</span>
-                <span>Assam Revenue DLR / Bigha parcel cadastral boundary link</span>
-              </li>
-            </ul>
-          </div>
-          <div class="p-3 cyber-clip-sm bg-cyber-dark/80 border border-cyber-border flex items-center justify-between font-cyber-mono text-xs">
-            <span class="text-slate-400">STANDARD: VERRA VM0042 / AFOLU</span>
-            <span class="text-neon-green font-bold">STATUS: VALIDATED</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= SPECIALIZED GEOSPATIAL COMPETENCIES & CREDENTIALS ================= -->
-    <section class="py-12 border-t border-cyber-border/40" id="about">
-      <div class="mb-10">
-        <div class="font-cyber-mono text-xs text-neon-cyan tracking-widest uppercase mb-1">
-          // SPECIALIST DOSSIER
-        </div>
-        <h2 class="font-cyber-display text-3xl md:text-5xl uppercase text-white tracking-wider font-extrabold text-glow-cyan">
-          TECHNICAL COMPETENCY MATRIX
-        </h2>
-        <p class="font-cyber-ui text-base md:text-xl text-slate-300 mt-2 max-w-4xl leading-relaxed">
-          UAV Survey &amp; Spatial Intelligence Specialist with over 5+ years of operational flight hours, high-density LiDAR data processing, geodetic baseline calculation, and Web-GIS architecture deployment.
-        </p>
-      </div>
-
-      <!-- Domain Matrix: 3 Column Engineering Pillars -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <div class="p-6 cyber-clip bg-cyber-card border border-cyber-border flex flex-col justify-between">
-          <div>
-            <div class="w-10 h-10 cyber-clip-sm bg-neon-cyan/10 border border-neon-cyan/50 flex items-center justify-center text-neon-cyan mb-4 shadow-[0_0_10px_#00f3ff]">
-              <span class="material-symbols-outlined">filter_drama</span>
-            </div>
-            <h4 class="font-cyber-display text-lg text-white uppercase mb-2 font-bold">Photogrammetry &amp; LiDAR</h4>
-            <p class="font-cyber-ui text-sm text-slate-400 mb-4 leading-relaxed">
-              Dense point cloud classification, aerial triangulation, camera calibration, DEM/DTM bare-earth extraction, and photorealistic 3D mesh textured synthesis.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-1.5 pt-4 border-t border-cyber-border/40 font-cyber-mono text-[10px]">
-            <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark text-neon-cyan border border-cyber-border">Agisoft Metashape</span>
-            <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark text-neon-cyan border border-cyber-border">Pix4Dmapper</span>
-            <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark text-slate-400 border border-cyber-border">CloudCompare</span>
-            <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark text-slate-400 border border-cyber-border">LiDAR Classification</span>
-          </div>
-        </div>
-
-        <div class="p-6 cyber-clip bg-cyber-card border border-cyber-border-pink flex flex-col justify-between">
-          <div>
-            <div class="w-10 h-10 cyber-clip-sm bg-neon-pink/10 border border-neon-pink/50 flex items-center justify-center text-neon-pink mb-4 shadow-[0_0_10px_#ff0055]">
-              <span class="material-symbols-outlined">public</span>
-            </div>
-            <h4 class="font-cyber-display text-lg text-white uppercase mb-2 font-bold">GIS &amp; Remote Sensing</h4>
-            <p class="font-cyber-ui text-sm text-slate-400 mb-4 leading-relaxed">
-              Enterprise spatial database integration, land-use/land-cover (LULC) temporal change detection, multi-spectral vegetative index analysis (NDVI/NDRE), and Web-GIS architectures.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-1.5 pt-4 border-t border-cyber-border/40 font-cyber-mono text-[10px]">
-            <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark text-neon-pink border border-cyber-border">ArcGIS Pro</span>
-            <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark text-neon-pink border border-cyber-border">QGIS Enterprise</span>
-            <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark text-slate-400 border border-cyber-border">Global Mapper</span>
-            <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark text-slate-400 border border-cyber-border">Volumetric Analytics</span>
-          </div>
-        </div>
-
-        <div class="p-6 cyber-clip bg-cyber-card border border-neon-green/40 flex flex-col justify-between">
-          <div>
-            <div class="w-10 h-10 cyber-clip-sm bg-neon-green/10 border border-neon-green/50 flex items-center justify-center text-neon-green mb-4 shadow-[0_0_10px_#00ff66]">
-              <span class="material-symbols-outlined">explore</span>
-            </div>
-            <h4 class="font-cyber-display text-lg text-white uppercase mb-2 font-bold">Geodesy &amp; Ground Control</h4>
-            <p class="font-cyber-ui text-sm text-slate-400 mb-4 leading-relaxed">
-              Differential GPS (DGPS) baseline processing, RTK/PPK ground control network calibration, cadastral lease boundary rectification, and corridor highway alignments.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-1.5 pt-4 border-t border-cyber-border/40 font-cyber-mono text-[10px]">
-            <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark text-neon-green border border-cyber-border">DGPS RTK/PPK</span>
-            <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark text-neon-green border border-cyber-border">GCP QA/QC</span>
-            <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark text-slate-400 border border-cyber-border">Rule 34A Cadastral</span>
-            <span class="px-2 py-0.5 cyber-clip-sm bg-cyber-dark text-slate-400 border border-cyber-border">Corridor Alignment</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Statutory Aviation Credentials & Education -->
-      <div class="p-8 cyber-clip bg-cyber-dark border border-cyber-border" id="credentials">
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <div>
-            <div class="font-cyber-mono text-xs text-neon-cyan uppercase tracking-wider">// STATUTORY ACCREDITATIONS</div>
-            <h3 class="font-cyber-display text-2xl text-white uppercase font-bold">Aviation &amp; Computational Credentials</h3>
-          </div>
-          <div class="flex items-center gap-2 font-cyber-mono text-xs text-neon-green bg-neon-green/10 border border-neon-green/40 px-3 py-1 cyber-clip-sm shadow-[0_0_10px_rgba(0,255,102,0.2)]">
-            <span class="material-symbols-outlined text-[16px]">verified_user</span>
-            <span>LICENSED REMOTE PILOT IN COMMAND</span>
-          </div>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-cyber-mono">
-          <div class="p-4 cyber-clip-sm bg-cyber-card border border-cyber-border flex items-start gap-3">
-            <span class="material-symbols-outlined text-neon-cyan text-[28px] mt-0.5">flight</span>
-            <div>
-              <div class="text-sm text-white font-bold">DGCA Remote Pilot License</div>
-              <div class="text-xs text-slate-400">Small Category UAS (Govt. of India)</div>
-              <div class="text-[10px] text-neon-cyan mt-1">STATUS: VERIFIED</div>
-            </div>
-          </div>
-          <div class="p-4 cyber-clip-sm bg-cyber-card border border-cyber-border flex items-start gap-3">
-            <span class="material-symbols-outlined text-neon-pink text-[28px] mt-0.5">military_tech</span>
-            <div>
-              <div class="text-sm text-white font-bold">ideaForge Q6 Certified Pilot</div>
-              <div class="text-xs text-slate-400">Tactical Survey &amp; Surveillance UAV</div>
-              <div class="text-[10px] text-neon-pink mt-1">SERIES: Q6 TACTICAL</div>
-            </div>
-          </div>
-          <div class="p-4 cyber-clip-sm bg-cyber-card border border-cyber-border flex items-start gap-3">
-            <span class="material-symbols-outlined text-neon-yellow text-[28px] mt-0.5">school</span>
-            <div>
-              <div class="text-sm text-white font-bold">Bachelor of Computer Applications</div>
-              <div class="text-xs text-slate-400">Jamia Hamdard University</div>
-              <div class="text-[10px] text-neon-yellow mt-1">MAJOR: COMPUTATIONAL SYSTEMS</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= INTERACTIVE SPATIAL HUD TERMINAL & CONTACT SECTION ================= -->
-    <section class="py-12 border-t border-cyber-border/40" id="contact">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
-        <!-- Left Column: Spatial Assistant Interactive HUD Terminal -->
-        <div class="lg:col-span-6 flex flex-col justify-between p-6 md:p-8 cyber-clip bg-cyber-card border-2 border-neon-cyan/40 relative shadow-2xl">
-          <div>
-            <div class="flex items-center justify-between border-b border-cyber-border pb-3 mb-4">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-neon-green shadow-[0_0_8px_#00ff66] animate-pulse"></span>
-                <span class="font-cyber-mono text-xs text-neon-cyan uppercase font-bold tracking-wider">NETRUNNER TERMINAL // AGENT HUD</span>
-              </div>
-              <span class="font-cyber-mono text-[10px] text-slate-400">NODE: RG-ASSAM-NET</span>
-            </div>
-
-            <!-- Terminal Assistant Content Display -->
-            <div class="bg-cyber-dark/95 p-4 cyber-clip-sm border border-cyber-border font-cyber-mono text-xs flex flex-col gap-3 min-h-[220px]">
-              <div class="text-neon-cyan flex items-center gap-1.5 font-bold">
-                <span class="material-symbols-outlined text-[16px]">smart_toy</span>
-                <span>SPATIAL_AI_DAEMON &gt;</span>
-              </div>
-              <div class="text-slate-200 leading-relaxed" id="terminal-text">
-                Welcome to Rituraj Gogoi's spatial command deck. Query active UAV telemetry, dense photogrammetry pipelines, UNESCO dossier datasets, or launch real-time WebGL engines. Select a protocol below.
-              </div>
-              <div id="terminal-actions" class="mt-2 flex gap-2"></div>
-              <div class="mt-auto pt-2 border-t border-cyber-border/30 flex items-center gap-2 text-slate-500 text-[11px]">
-                <span class="text-neon-green font-bold">&gt;&gt;</span>
-                <span class="animate-pulse">Awaiting parameter input...</span>
-              </div>
-            </div>
-
-            <!-- Quick Inquiry Chips -->
-            <div class="mt-4 flex flex-wrap gap-2 font-cyber-mono text-xs">
-              <button class="px-3 py-1 cyber-clip-sm bg-cyber-dark border border-cyber-border text-slate-300 hover:border-neon-cyan hover:text-neon-cyan hover:shadow-[0_0_10px_#00f3ff] transition-all" onclick="updateTerminal('lidar')">
-                LiDAR Pipeline
-              </button>
-              <button class="px-3 py-1 cyber-clip-sm bg-cyber-dark border border-cyber-border text-slate-300 hover:border-neon-yellow hover:text-neon-yellow hover:shadow-[0_0_10px_#ffe600] transition-all" onclick="updateTerminal('unesco')">
-                UNESCO Charaideo
-              </button>
-              <button class="px-3 py-1 cyber-clip-sm bg-cyber-dark border border-cyber-border text-slate-300 hover:border-neon-purple hover:text-neon-purple hover:shadow-[0_0_10px_#a855f7] transition-all" onclick="updateTerminal('tea')">
-                Tea Sentinel Engine
-              </button>
-              <button class="px-3 py-1 cyber-clip-sm bg-cyber-dark border border-cyber-border text-slate-300 hover:border-neon-pink hover:text-neon-pink hover:shadow-[0_0_10px_#ff0055] transition-all" onclick="updateTerminal('mine')">
-                Volumetric Mining
-              </button>
-              <button class="px-3 py-1 cyber-clip-sm bg-cyber-dark border border-cyber-border text-slate-300 hover:border-neon-green hover:text-neon-green hover:shadow-[0_0_10px_#00ff66] transition-all" onclick="updateTerminal('church')">
-                Heritage 3D Cloud
-              </button>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-cyber-border/40 flex items-center justify-between font-cyber-mono text-xs text-slate-400">
-            <span>LOCATION: GUWAHATI / DIBRUGARH, ASSAM</span>
-            <span class="text-neon-green font-bold flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-neon-green animate-ping"></span>
-              FLIGHT DEPLOYMENT READY
-            </span>
-          </div>
-        </div>
-
-        <!-- Right Column: Formal Contact Inquiries Form -->
-        <div class="lg:col-span-6 flex flex-col justify-between p-6 md:p-8 cyber-clip bg-cyber-card border-2 border-neon-pink/40 shadow-2xl">
-          <div>
-            <div class="font-cyber-mono text-xs text-neon-pink tracking-widest uppercase mb-1">
-              // SECURE COMM PROTOCOL
-            </div>
-            <h3 class="font-cyber-display text-3xl uppercase text-white mb-2 font-black text-glow-pink">
-              TRANSMIT MISSION BRIEF
-            </h3>
-            <p class="font-cyber-ui text-sm text-slate-400 mb-6 leading-relaxed">
-              Initiate a tactical UAV survey commission, LiDAR mapping sweep, or enterprise GIS consultation across India.
-            </p>
-            
-            <form class="space-y-4 font-cyber-mono text-xs" action="https://formspree.io/f/mbgjaooo" method="POST">
-              <div>
-                <label class="block uppercase text-slate-300 mb-1">
-                  CALLSIGN / NAME <span class="text-neon-pink">*</span>
-                </label>
-                <input name="name" class="w-full bg-cyber-dark border border-cyber-border rounded p-3 text-white placeholder:text-slate-600 focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan outline-none transition-colors" placeholder="e.g. Lead Geospatial Engineer / Project Director" required="" type="text"/>
-              </div>
-              <div>
-                <label class="block uppercase text-slate-300 mb-1">
-                  DIRECT FREQUENCY / EMAIL <span class="text-neon-pink">*</span>
-                </label>
-                <input name="_replyto" class="w-full bg-cyber-dark border border-cyber-border rounded p-3 text-white placeholder:text-slate-600 focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan outline-none transition-colors" placeholder="contact@organization.gov.in" required="" type="email"/>
-              </div>
-              <div>
-                <label class="block uppercase text-slate-300 mb-1">
-                  PROJECT SPECIFICATIONS <span class="text-neon-pink">*</span>
-                </label>
-                <textarea name="message" class="w-full bg-cyber-dark border border-cyber-border rounded p-3 text-white placeholder:text-slate-600 focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan outline-none transition-colors resize-none" placeholder="Provide survey scope (Ha), terrain profile, Ground Sampling Distance (GSD), and mission deadlines..." required="" rows="4"></textarea>
-              </div>
-              <button class="w-full h-12 cyber-clip bg-gradient-to-r from-neon-pink via-purple-600 to-neon-cyan text-white font-cyber-display text-xs font-black tracking-widest flex items-center justify-center gap-2 hover:opacity-90 transition-all glow-pink" type="submit">
-                <span>TRANSMIT MISSION PACKET</span>
-                <span class="material-symbols-outlined text-[18px]">send</span>
-              </button>
-            </form>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  </main>
-
-  <!-- ================= PERSISTENT FLOATING HUD ORB (Bottom Right) ================= -->
-  <aside class="fixed bottom-6 right-6 z-40">
-    <div class="relative group">
-      <div class="absolute -inset-2 rounded-full border border-neon-cyan/50 animate-ping pointer-events-none"></div>
-      <button onclick="launchSpatialWindow('church')" class="w-14 h-14 rounded-full bg-cyber-dark/95 border-2 border-neon-cyan backdrop-blur-md flex items-center justify-center text-neon-cyan shadow-[0_0_20px_#00f3ff] hover:scale-110 transition-transform" title="Launch 3D Spatial Viewer">
-        <span class="material-symbols-outlined text-[24px]">satellite_alt</span>
-        <span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-neon-green shadow-[0_0_8px_#00ff66]"></span>
-      </button>
-      <div class="absolute right-16 top-3 hidden group-hover:flex items-center px-3 py-1.5 cyber-clip-sm bg-cyber-dark border border-neon-cyan text-neon-cyan font-cyber-mono text-xs whitespace-nowrap shadow-xl">
-        <span>// LAUNCH_3D_OCTREE_ENGINE</span>
-      </div>
-    </div>
-  </aside>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="w-full py-10 px-6 md:px-12 border-t border-cyber-border bg-cyber-dark text-slate-400 flex flex-col md:flex-row justify-between items-center gap-6 font-cyber-mono text-xs">
-    <div class="flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
-      <div class="font-cyber-display text-base text-white tracking-widest uppercase font-bold text-glow-cyan">
-        RITURAJ GOGOI
-      </div>
-      <div class="hidden md:block w-px h-4 bg-cyber-border"></div>
-      <div>
-        © 2026 RITURAJ GOGOI // SPATIAL INTELLIGENCE &amp; AVIONICS. ALL RIGHTS RESERVED.
-      </div>
-    </div>
-    
-    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-      <button onclick="launchSpatialWindow('mine')" class="hover:text-neon-cyan transition-colors">Mine Site Sentinel</button>
-      <span class="text-cyber-border">•</span>
-      <button onclick="launchSpatialWindow('tea')" class="hover:text-neon-purple transition-colors">Tea Sentinel</button>
-      <span class="text-cyber-border">•</span>
-      <button onclick="launchSpatialWindow('church')" class="hover:text-neon-yellow transition-colors">Church 3D</button>
-      <span class="text-cyber-border">•</span>
-      <button onclick="launchSpatialWindow('model')" class="hover:text-neon-pink transition-colors">3D Mesh</button>
-      <span class="text-cyber-border">•</span>
-      <button onclick="launchSpatialWindow('dem')" class="hover:text-neon-cyan transition-colors">DEM0 Topo</button>
-    </div>
-  </footer>
-
-  <!-- ================= CLIENT SCRIPTS: MODAL ENGINE & THREE.JS CONTROLLER ================= -->
+  <!-- ================= THREE.JS & PORTFOLIO LOGIC ================= -->
   <script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
-  
   <script>
-    // 1. IN-WINDOW SPATIAL APPLICATION MANAGER
-    const spatialModal = document.getElementById('spatial-window-modal');
-    const spatialWindowBox = document.getElementById('spatial-window-box');
-    const spatialTitle = document.getElementById('spatial-window-title');
-    const spatialIframe = document.getElementById('spatial-iframe');
-    const spatialLoader = document.getElementById('spatial-loader');
-    const maximizeIcon = document.getElementById('window-maximize-icon');
-
-    const APP_REGISTRY = {
-      mine: {
-        title: "Mine Site Sentinel | Rule 34A Compliance Spatial Deck",
-        url: "https://rituraj21188.github.io/mine-site-viewer/"
+    // 1. CURATED GIS-ONLY PORTFOLIO REGISTRY (Excludes voice tools & orange-highlighted non-GIS repos)
+    const GIS_DEMOS = [
+      {
+        id: 'highway-corridor',
+        category: 'civil',
+        badge: 'Corridor 3D GIS',
+        title: 'Highway Chainage 3D Corridor',
+        subtitle: 'Ch. 173+850 to 180+650 • DEM Terrain, Contours & Profile',
+        description: '6.75 km hill highway corridor viewer combining 3D DEM exaggeration, hillshade, drone orthomosaic, PROW boundaries, and interactive longitudinal ground profiling.',
+        video: 'assets/media/highway-corridor.mp4',
+        poster: 'assets/media/highway-corridor.jpg',
+        url: 'https://rituraj21188.github.io/Highway/',
+        repoUrl: 'https://github.com/Rituraj21188/Highway',
+        tags: ['MapLibre 3D', 'DEM Profile', 'Chainage']
       },
-      tea: {
-        title: "Tea Plantation Sentinel | Aerial Garden Analytics & DLR Deck",
-        url: "https://rituraj21188.github.io/TEA-AI-SENTINEL/"
+      {
+        id: 'terrafill-landfill',
+        category: 'civil',
+        badge: 'Volumetric Earthwork',
+        title: 'TerraFill — Landfilling Volume Engine',
+        subtitle: 'Bogibeel Site Survey • 1150m × 1129m • UTM 46N',
+        description: 'Browser-based cut-and-fill volume calculator computing compacted in-situ fill volumes, road RL offsets, dumper trip estimates, and 3D cross-section profiles.',
+        video: 'assets/media/terrafill-landfill.mp4',
+        poster: 'assets/media/terrafill-landfill.jpg',
+        url: 'https://rituraj21188.github.io/Site-Landfill-Calculator/',
+        repoUrl: 'https://github.com/Rituraj21188/Site-Landfill-Calculator',
+        tags: ['Cut / Fill m³', 'Road RL', '3D Surface']
       },
-      '3d': {
-        title: "2D Boundary & 3D Spatial Point Cloud Viewer",
-        url: "https://rituraj21188.github.io/2D-3D/"
+      {
+        id: 'mine-site-sentinel',
+        category: 'mining',
+        badge: 'IBM Rule 34A GIS',
+        title: 'Mine Site Sentinel | Rule 34A Deck',
+        subtitle: 'Opencast Quarry Orthomosaic, 7.5m Buffer & Boundary Pillars',
+        description: 'Statutory opencast mining inspection portal with sub-5 cm orthomosaics, DGPS lease boundaries, 7.5m safety zones, haul roads, and DSM/DTM opacity controls.',
+        video: 'assets/media/mine-site-sentinel.mp4',
+        poster: 'assets/media/mine-site-sentinel.jpg',
+        url: 'https://rituraj21188.github.io/mine-site-viewer/',
+        repoUrl: 'https://github.com/Rituraj21188/mine-site-viewer',
+        tags: ['Rule 34A', 'Leaflet', 'Lease Audit']
       },
-      church: {
-        title: "Heritage Church Structure | 3D Point Cloud Reality Capture",
-        url: "https://rituraj21188.github.io/Church/"
+      {
+        id: 'mine-geoviewer-2d3d',
+        category: 'mining',
+        badge: 'Dual 2D / 3D Cloud',
+        title: 'Mine Site GeoViewer — 2D & 3D',
+        subtitle: 'Synchronized 2D Contours & Three.js Point Cloud',
+        description: 'Dual-viewport photogrammetry deck linking 2D orthomosaic, DSM, DTM, and 1m elevation contours with a dense 3D point cloud inspection mode.',
+        video: 'assets/media/mine-geoviewer-2d3d.mp4',
+        poster: 'assets/media/mine-geoviewer-2d3d.jpg',
+        url: 'https://rituraj21188.github.io/2D-3D/',
+        repoUrl: 'https://github.com/Rituraj21188/2D-3D',
+        tags: ['2D / 3D Sync', 'PLY Cloud', 'Contours']
       },
-      model: {
-        title: "Textured 3D Mesh & Reality Capture Inspection Deck",
-        url: "https://rituraj21188.github.io/3D-Model-Viewer/"
+      {
+        id: 'assam-tea-3d',
+        category: 'tea',
+        badge: '3.45M Point Cloud',
+        title: 'Assam Tea Garden 3D & Spray Sim',
+        subtitle: 'HAG Canopy Profiling & Obstacle-Aware Drone Grids',
+        description: '3.45 million classified points separating Ground (33.5%), Tea Bushes (20.1%), and Shade Trees (45.7%) with live Height-Above-Ground filtering and UAV spray paths.',
+        video: null,
+        poster: 'assets/media/gallery/07_assam_tea_garden_ai.jpg',
+        url: 'https://rituraj21188.github.io/Assam-Tea-Garden-3D/',
+        repoUrl: 'https://github.com/Rituraj21188/Assam-Tea-Garden-3D',
+        tags: ['LAZ 3D', 'HAG Filter', 'Spray Sim']
       },
-      dem: {
-        title: "DEM0 Terrain Elevation & Surface Point Cloud",
-        url: "https://rituraj21188.github.io/DEM0/"
+      {
+        id: 'chairakshak-ai',
+        category: 'tea',
+        badge: 'Precision Agri AI',
+        title: 'ChaiRakshak-AI v2.6 Command Station',
+        subtitle: 'Autonomous Spot-Spraying & Multi-Year NDVI/NDRE',
+        description: 'TRA Tocklai SOP-aligned precision spraying terminal computing infested hotspot area, 94.7% chemical reduction, 2023–2026 phenology charts, and KML UAV waypoints.',
+        video: 'assets/media/chairakshak-ai.mp4',
+        poster: 'assets/media/chairakshak-ai.jpg',
+        url: 'https://rituraj21188.github.io/ChaiRakshak-AI---/',
+        repoUrl: 'https://github.com/Rituraj21188/ChaiRakshak-AI---',
+        tags: ['NDVI / NDRE', 'KML Export', 'Spot-Spray']
+      },
+      {
+        id: 'tea-ai-sentinel',
+        category: 'tea',
+        badge: 'Assam DLR Analytics',
+        title: 'Tea Plantation Sentinel',
+        subtitle: 'Shade Tree Enumeration & Bigha-Katha-Lessa Reporting',
+        description: 'Aerial tea estate dashboard mapping individual shade trees, vacancy infill patches, and cultivated block areas in native Assam DLR (B-K-L), Hectares, and Acres.',
+        video: 'assets/media/tea-ai-sentinel.mp4',
+        poster: 'assets/media/tea-ai-sentinel.jpg',
+        url: 'https://rituraj21188.github.io/TEA-AI-SENTINEL/',
+        repoUrl: 'https://github.com/Rituraj21188/TEA-AI-SENTINEL',
+        tags: ['Assam B-K-L', 'Infill Gaps', 'Tree Count']
+      },
+      {
+        id: 'heritage-church-3d',
+        category: 'heritage',
+        badge: 'Heritage 3D Cloud',
+        title: 'Heritage Church 3D Point Cloud',
+        subtitle: 'Sub-Centimeter Facade & Structural Digital Twin',
+        description: 'High-density photogrammetric 3D point cloud of a heritage hill church for architectural preservation, facade documentation, and point-size/lighting diagnostics.',
+        video: 'assets/media/heritage-church-3d.mp4',
+        poster: 'assets/media/heritage-church-3d.jpg',
+        url: 'https://rituraj21188.github.io/Church/',
+        repoUrl: 'https://github.com/Rituraj21188/Church',
+        tags: ['PLY Cloud', 'Three.js', 'Preservation']
+      },
+      {
+        id: 'reservoir-3d-mesh',
+        category: 'civil',
+        badge: 'Textured 3D Mesh',
+        title: 'Advance 3D Drone Mesh Inspector',
+        subtitle: 'Twin Civil Reservoirs • GLB Reality Capture & Contours',
+        description: 'Interactive textured 3D mesh inspector (Advance_3D_Viewer & 3D-Model-Viewer) featuring annotated pins, contour overlays, drone orbit flight, and sky lighting presets.',
+        video: 'assets/media/reservoir-3d-mesh.mp4',
+        poster: 'assets/media/gallery/04_textured_3d_mesh_infra.jpg',
+        url: 'https://rituraj21188.github.io/Advance_3D_Viewer/',
+        repoUrl: 'https://github.com/Rituraj21188/Advance_3D_Viewer',
+        tags: ['GLB Mesh', 'Drone Orbit', 'Civil EPC']
+      },
+      {
+        id: 'dem0-terrain-cloud',
+        category: 'civil',
+        badge: 'Steep Terrain Cloud',
+        title: 'DEM0 Steep Slope & Quarry Cloud',
+        subtitle: 'Dense Canopy & Earthworks Surface Elevation Model',
+        description: 'High-density 3D terrain point cloud for landslide-prone hill slopes, quarry benches, and active excavation equipment monitoring in Northeast India.',
+        video: 'assets/media/dem0-terrain-cloud.mp4',
+        poster: 'assets/media/dem0-terrain-cloud.jpg',
+        url: 'https://rituraj21188.github.io/DEM0/',
+        repoUrl: 'https://github.com/Rituraj21188/DEM0',
+        tags: ['Slope DEM', 'Quarry', 'Three.js']
+      },
+      {
+        id: 'urban-digital-twin',
+        category: 'eo',
+        badge: 'Urban Digital Twin',
+        title: 'Guwahati Urban Ortho & 3D Twin',
+        subtitle: 'Maligaon Flyover PMTiles Orthomosaic & LAZ Cloud',
+        description: 'High-resolution urban drone orthomosaic (PMTiles) registered over OpenStreetMap/MapLibre alongside a switchable 3D compressed LAZ urban point cloud.',
+        video: 'assets/media/urban-digital-twin.mp4',
+        poster: 'assets/media/urban-digital-twin.jpg',
+        url: 'https://rituraj21188.github.io/Urban_Planning/',
+        repoUrl: 'https://github.com/Rituraj21188/Urban_Planning',
+        tags: ['PMTiles', 'LAZ 3D', 'Urban GIS']
+      },
+      {
+        id: 'assam-gis',
+        category: 'eo',
+        badge: 'Regional EO Terminal',
+        title: 'Assam Space-GIS & Flood Analytics',
+        subtitle: 'District-Level LULC, Flood Windows & GeoTIFF Export',
+        description: 'Multi-scale Earth Observation portal for all Assam districts with strict AOI masking, pre-monsoon/peak-flood temporal presets, and Copernicus GeoTIFF export.',
+        video: 'assets/media/assam-gis.mp4',
+        poster: 'assets/media/assam-gis.jpg',
+        url: 'https://rituraj21188.github.io/ASSAM_GIS/',
+        repoUrl: 'https://github.com/Rituraj21188/ASSAM_GIS',
+        tags: ['LULC 2026', 'Flood AOI', 'GeoTIFF']
       }
-    };
+    ];
 
-    function launchSpatialWindow(appKey) {
-      const app = APP_REGISTRY[appKey];
-      if (!app) return;
+    const GALLERY_ITEMS = [
+      {
+        src: 'assets/media/gallery/04_textured_3d_mesh_infra.jpg',
+        title: 'Twin Water Reservoirs — Textured 3D Mesh',
+        caption: 'Sub-centimeter GLB reality capture for EPC civil progress verification (Advance_3D_Viewer).',
+        demoId: 'reservoir-3d-mesh'
+      },
+      {
+        src: 'assets/media/gallery/07_assam_tea_garden_ai.jpg',
+        title: 'Assam Tea Estate — 3.45M Point Cloud & Spray Grid',
+        caption: 'Ground (33.5%), Tea Bushes (20.1%), Shade Trees (45.7%) with safe spray clearance.',
+        demoId: 'assam-tea-3d'
+      },
+      {
+        src: 'assets/media/gallery/06_mine_site_2d_gis.jpg',
+        title: 'Statutory Mine Lease & 7.5m Safety Zone GIS',
+        caption: 'DGPS boundary pillars, red lease perimeter, green safety zone, and haul roads (mine-site-viewer).',
+        demoId: 'mine-site-sentinel'
+      },
+      {
+        src: 'assets/media/highway-corridor.jpg',
+        title: 'Hill Highway Corridor — 3D DEM & Chainage Profile',
+        caption: 'Ch. 173+850 to 180+650 with PROW polygon, contours, and longitudinal elevation chart.',
+        demoId: 'highway-corridor'
+      },
+      {
+        src: 'assets/media/terrafill-landfill.jpg',
+        title: 'TerraFill Bogibeel — Cut/Fill Volume Audit',
+        caption: '324,186 m³ compacted landfill calculation with road RL offsets and 1m contours.',
+        demoId: 'terrafill-landfill'
+      },
+      {
+        src: 'assets/media/gallery/03b_church_closeup.jpg',
+        title: 'Heritage Church — Photogrammetric Point Cloud',
+        caption: 'Centimeter-grade architectural digital twin for structural archiving (Church).',
+        demoId: 'heritage-church-3d'
+      },
+      {
+        src: 'assets/media/gallery/02b_geoviewer_clean.jpg',
+        title: '3D Quarry Site Point Cloud & Elevation Profile',
+        caption: 'Interactive browser-based 3D point cloud from dual 2D/3D Mine GeoViewer.',
+        demoId: 'mine-geoviewer-2d3d'
+      },
+      {
+        src: 'assets/media/chairakshak-ai.jpg',
+        title: 'ChaiRakshak-AI — Autonomous UAV Spot-Spraying',
+        caption: '94.7% chemical reduction via targeted hotspot polygon & KML flight path export.',
+        demoId: 'chairakshak-ai'
+      }
+    ];
 
-      spatialTitle.textContent = app.title;
-      spatialLoader.style.display = 'flex';
-      spatialIframe.src = app.url;
+    // 2. RENDER DEMOS GRID
+    const demosGrid = document.getElementById('demos-grid');
+    let currentFilter = 'all';
 
-      spatialModal.classList.add('modal-active');
-      spatialWindowBox.classList.add('modal-window-enter');
-      document.body.style.overflow = 'hidden';
+    function renderDemos(filter = 'all') {
+      currentFilter = filter;
+      const list = filter === 'all' ? GIS_DEMOS : GIS_DEMOS.filter(d => d.category === filter);
+      demosGrid.innerHTML = list.map(d => {
+        const mediaMarkup = d.video
+          ? `<video
+               class="w-full h-full object-cover"
+               src="${d.video}"
+               poster="${d.poster}"
+               autoplay muted loop playsinline preload="metadata"
+             ></video>`
+          : `<img
+               class="w-full h-full object-cover animate-subtle-pan"
+               src="${d.poster}"
+               alt="${d.title}"
+               loading="lazy"
+             />`;
 
-      spatialIframe.onload = () => {
-        spatialLoader.style.display = 'none';
-        setTimeout(() => {
-          try {
-            if (spatialIframe.contentWindow) {
-              spatialIframe.contentWindow.dispatchEvent(new Event('resize'));
-            }
-          } catch (e) {}
-        }, 200);
-      };
+        const mediaTypeBadge = d.video
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slatex-950/80 backdrop-blur-sm border border-white/15 font-mono text-[10px] text-white">
+               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+               VIDEO DEMO
+             </span>`
+          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slatex-950/80 backdrop-blur-sm border border-white/15 font-mono text-[10px] text-amber-200">
+               <span class="material-symbols-outlined text-[12px]">view_in_ar</span>
+               HD 3D SNAP
+             </span>`;
+
+        return `
+          <article class="card-elevated rounded-xl overflow-hidden flex flex-col">
+            <div onclick="openDemoModal('${d.id}', '${d.video ? 'video' : 'live'}')" class="relative aspect-video bg-slatex-950 overflow-hidden cursor-pointer group border-b border-slatex-200">
+              ${mediaMarkup}
+              <div class="absolute inset-0 bg-gradient-to-t from-slatex-950/60 via-transparent to-slatex-950/25 opacity-80 group-hover:opacity-60 transition-opacity"></div>
+              <div class="absolute top-3 left-3 flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-white/95 text-slatex-900 font-mono text-[10px] font-semibold uppercase tracking-wide shadow-sm">
+                  ${d.badge}
+                </span>
+              </div>
+              <div class="absolute top-3 right-3">
+                ${mediaTypeBadge}
+              </div>
+              <div class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/90 text-slatex-900 flex items-center justify-center shadow-md opacity-90 group-hover:scale-105 transition-transform" title="Expand Theater View">
+                <span class="material-symbols-outlined text-[20px]">${d.video ? 'play_arrow' : 'open_in_full'}</span>
+              </div>
+            </div>
+
+            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-slatex-900 leading-snug">${d.title}</h3>
+                <div class="font-mono text-[11px] text-brand-steel mt-0.5">${d.subtitle}</div>
+                <p class="text-sm text-slatex-600 mt-2.5 leading-relaxed">${d.description}</p>
+              </div>
+
+              <div class="space-y-3 pt-3 border-t border-slatex-100">
+                <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                  ${d.tags.map(t => `<span class="px-2 py-0.5 rounded bg-slatex-100 text-slatex-700 border border-slatex-200">${t}</span>`).join('')}
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="openDemoModal('${d.id}', '${d.video ? 'video' : 'live'}')" class="flex-1 h-10 px-3 rounded-lg bg-slatex-900 hover:bg-slatex-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                    <span class="material-symbols-outlined text-[16px]">${d.video ? 'smart_display' : 'view_in_ar'}</span>
+                    <span>${d.video ? 'Watch & Inspect' : 'Inspect Live 3D'}</span>
+                  </button>
+                  <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="h-10 px-3 rounded-lg border border-slatex-300 bg-white hover:bg-slatex-50 text-slatex-700 text-xs font-semibold flex items-center gap-1 transition-colors" title="Open Live App in New Tab">
+                    <span>Live</span>
+                    <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
-    function closeSpatialWindow() {
-      spatialModal.classList.remove('modal-active');
-      spatialWindowBox.classList.remove('modal-window-enter');
-      spatialIframe.src = 'about:blank';
+    document.querySelectorAll('#demo-filters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#demo-filters button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderDemos(btn.dataset.filter);
+      });
+    });
+
+    renderDemos('all');
+
+    // 3. RENDER HIGH-RES SNAPSHOT GALLERY
+    const galleryGrid = document.getElementById('gallery-grid');
+    galleryGrid.innerHTML = GALLERY_ITEMS.map((item, idx) => `
+      <div onclick="openLightbox(${idx})" class="card-elevated rounded-xl overflow-hidden cursor-pointer group flex flex-col">
+        <div class="relative aspect-[16/10] bg-slatex-950 overflow-hidden">
+          <img src="${item.src}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          <div class="absolute bottom-2 right-2 w-7 h-7 rounded-md bg-slatex-900/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <span class="material-symbols-outlined text-[16px]">zoom_in</span>
+          </div>
+        </div>
+        <div class="p-3.5">
+          <div class="font-display font-bold text-xs text-slatex-900 truncate">${item.title}</div>
+          <div class="text-[11px] text-slatex-600 mt-1 line-clamp-2">${item.caption}</div>
+        </div>
+      </div>
+    `).join('');
+
+    // 4. DUAL-MODE THEATER MODAL CONTROLLER
+    const demoModal = document.getElementById('demo-modal');
+    const demoDialog = document.getElementById('demo-dialog');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSubtitle = document.getElementById('modal-subtitle');
+    const modalExtLink = document.getElementById('modal-ext-link');
+    const modalVideo = document.getElementById('modal-video');
+    const modalStill = document.getElementById('modal-still-fallback');
+    const modalIframe = document.getElementById('modal-iframe');
+    const modalLoader = document.getElementById('modal-loader');
+    const videoPane = document.getElementById('modal-video-pane');
+    const livePane = document.getElementById('modal-live-pane');
+    const tabVideo = document.getElementById('tab-video');
+    const tabLive = document.getElementById('tab-live');
+    let activeDemo = null;
+
+    function openDemoModal(demoId, mode = 'video') {
+      const demo = GIS_DEMOS.find(d => d.id === demoId);
+      if (!demo) return;
+      activeDemo = demo;
+
+      modalTitle.textContent = demo.title;
+      modalSubtitle.textContent = demo.subtitle;
+      modalExtLink.href = demo.url;
+
+      if (demo.video) {
+        modalVideo.classList.remove('hidden');
+        modalStill.classList.add('hidden');
+        modalVideo.src = demo.video;
+        modalVideo.poster = demo.poster;
+        tabVideo.innerHTML = `<span class="material-symbols-outlined text-[15px]">play_circle</span><span>Video Demo</span>`;
+      } else {
+        modalVideo.classList.add('hidden');
+        modalVideo.removeAttribute('src');
+        modalStill.classList.remove('hidden');
+        modalStill.src = demo.poster;
+        tabVideo.innerHTML = `<span class="material-symbols-outlined text-[15px]">image</span><span>HD Snapshot</span>`;
+      }
+
+      demoModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      switchModalMode(mode);
+    }
+
+    function switchModalMode(mode) {
+      if (!activeDemo) return;
+      if (mode === 'video') {
+        videoPane.classList.remove('hidden');
+        livePane.classList.add('hidden');
+        tabVideo.classList.add('bg-sky-600', 'text-white');
+        tabVideo.classList.remove('text-slate-300');
+        tabLive.classList.remove('bg-sky-600', 'text-white');
+        tabLive.classList.add('text-slate-300');
+        if (activeDemo.video) modalVideo.play().catch(() => {});
+      } else {
+        videoPane.classList.add('hidden');
+        livePane.classList.remove('hidden');
+        tabLive.classList.add('bg-sky-600', 'text-white');
+        tabLive.classList.remove('text-slate-300');
+        tabVideo.classList.remove('bg-sky-600', 'text-white');
+        tabVideo.classList.add('text-slate-300');
+        if (activeDemo.video) modalVideo.pause();
+        if (modalIframe.src !== activeDemo.url) {
+          modalLoader.style.display = 'flex';
+          modalIframe.src = activeDemo.url;
+          modalIframe.onload = () => { modalLoader.style.display = 'none'; };
+        }
+      }
+    }
+
+    function closeDemoModal() {
+      demoModal.classList.remove('open');
+      demoDialog.classList.remove('modal-maximized');
+      modalVideo.pause();
+      modalVideo.removeAttribute('src');
+      modalIframe.src = 'about:blank';
       document.body.style.overflow = '';
     }
 
-    function toggleMaximizeWindow() {
-      spatialWindowBox.classList.toggle('window-maximized');
-      const isMax = spatialWindowBox.classList.contains('window-maximized');
-      maximizeIcon.textContent = isMax ? 'crop_7_5' : 'crop_square';
-
-      setTimeout(() => {
-        try {
-          if (spatialIframe.contentWindow) {
-            spatialIframe.contentWindow.dispatchEvent(new Event('resize'));
-          }
-        } catch(e) {}
-      }, 200);
+    function toggleModalMaximize() {
+      demoDialog.classList.toggle('modal-maximized');
+      const icon = document.getElementById('modal-max-icon');
+      icon.textContent = demoDialog.classList.contains('modal-maximized') ? 'close_fullscreen' : 'open_in_full';
     }
 
-    spatialModal.addEventListener('click', (e) => {
-      if (e.target === spatialModal) closeSpatialWindow();
+    demoModal.addEventListener('click', (e) => {
+      if (e.target === demoModal) closeDemoModal();
+    });
+
+    // 5. LIGHTBOX CONTROLLER
+    const lightboxModal = document.getElementById('lightbox-modal');
+    let lbIndex = 0;
+
+    function openLightbox(idx) {
+      lbIndex = (idx + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+      const item = GALLERY_ITEMS[lbIndex];
+      document.getElementById('lb-img').src = item.src;
+      document.getElementById('lb-title').textContent = item.title;
+      document.getElementById('lb-caption').textContent = item.caption;
+      document.getElementById('lb-launch-btn').onclick = () => {
+        closeLightbox();
+        openDemoModal(item.demoId, 'live');
+      };
+      lightboxModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function stepLightbox(delta) {
+      openLightbox(lbIndex + delta);
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
     });
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && spatialModal.classList.contains('modal-active')) {
-        closeSpatialWindow();
+      if (e.key === 'Escape') {
+        if (demoModal.classList.contains('open')) closeDemoModal();
+        if (lightboxModal.classList.contains('open')) closeLightbox();
+      } else if (lightboxModal.classList.contains('open')) {
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
       }
     });
 
-    // 2. TERMINAL AGENT CONTROLLER
-    function updateTerminal(topicKey) {
-      const display = document.getElementById('terminal-text');
-      const actionsContainer = document.getElementById('terminal-actions');
-      if (!display) return;
-
-      display.style.opacity = '0.3';
-      actionsContainer.innerHTML = '';
-
-      let text = '';
-      let btnLabel = '';
-      let appTarget = '';
-
-      switch(topicKey) {
-        case 'lidar':
-          text = "LiDAR & Photogrammetry Pipeline: Multi-layered point clouds processed via Agisoft Metashape and Pix4D, delivering sub-5cm DTMs, bare-earth extraction, and contour profiles for large infrastructure corridors.";
-          btnLabel = "Launch 2D/3D Viewer";
-          appTarget = "3d";
-          break;
-        case 'unesco':
-          text = "UNESCO Charaideo Maidams Dossier: Served as Lead Consultant for Directorate of Archaeology, Govt of Assam. Executed micro-relief mound detection (0.05m posting) and statutory cadastral buffer mapping leading to successful UNESCO inscription.";
-          btnLabel = "Launch Heritage 3D Cloud";
-          appTarget = "church";
-          break;
-        case 'tea':
-          text = "Tea Plantation Sentinel: Algorithmic tree crown enumeration engine for Assam tea gardens. Computes native Assam DLR (Bigha-Katha-Lessa) conversions, infill vacancy spots, and real-time NDVI alpha overlays.";
-          btnLabel = "Launch Tea Sentinel Deck";
-          appTarget = "tea";
-          break;
-        case 'mine':
-          text = "Volumetric Mining Surveillance: Opencast cut-and-fill volume calculations compliant with DGCA and Indian Bureau of Mines (IBM) Rule 34A annual statutory reporting frameworks.";
-          btnLabel = "Launch Mining Sentinel Deck";
-          appTarget = "mine";
-          break;
-        case 'church':
-          text = "Heritage 3D Point Cloud: Centimeter-grade photogrammetric digital twin of historical architecture with dynamic particle budgets, real-time background illumination, and full orbital diagnostics.";
-          btnLabel = "Launch Church 3D Viewer";
-          appTarget = "church";
-          break;
-        default:
-          text = topicKey;
-      }
-
-      setTimeout(() => {
-        display.textContent = text;
-        display.style.opacity = '1';
-        if (appTarget) {
-          actionsContainer.innerHTML = `
-            <button onclick="launchSpatialWindow('${appTarget}')" class="px-3 py-1.5 cyber-clip-sm bg-neon-cyan text-black font-cyber-mono text-xs font-bold flex items-center gap-1.5 hover:bg-white transition-all shadow-[0_0_10px_#00f3ff]">
-              <span class="material-symbols-outlined text-[14px]">launch</span>
-              <span>${btnLabel}</span>
-            </button>
-          `;
-        }
-      }, 150);
+    // 6. QUICK SCOPE PREFILL
+    function prefillScope(vertical) {
+      const box = document.getElementById('inq-message');
+      const templates = {
+        mining: 'Mining Lease / Quarry Survey Scope:\n- Lease Extent (Ha): \n- Required Deliverables: Georeferenced Orthomosaic (<5 cm GSD), Bare-Earth DTM/DSM, 1m Contours, 7.5m Safety Zone & Pillar Audit, Stockpile Cut/Fill Volumetrics (IBM Rule 34A).\n- Location (District/State): ',
+        tea: 'Tea Estate / Forestry Spatial AI Scope:\n- Estate Block Area (Ha / Bigha): \n- Required Deliverables: Orthomosaic, Classified 3D Canopy Point Cloud, Shade-Tree Enumeration, Infill Vacancy Map, HAG Spray Clearance Grid.\n- Location: ',
+        civil: 'Highway Corridor / Earthworks Scope:\n- Corridor Length (km) or Site Area (Ha): \n- Required Deliverables: RTK/PPK Orthomosaic, DEM/DTM, CAD Contours (DXF/DWG), Longitudinal Profile & Cut/Fill Volume Reconciliation.\n- Location: ',
+        heritage: 'Heritage / Structural 3D Reality Capture Scope:\n- Monument / Structure Name & Area: \n- Required Deliverables: Sub-centimeter Photogrammetric Point Cloud (LAS/PLY), Textured 3D Mesh (GLB), Micro-topographic DTM & Browser WebGL Viewer.\n- Location: '
+      };
+      box.value = templates[vertical] || '';
+      box.focus();
     }
 
-    // 3. THREE.JS 3D HERO VIEWPORT & AVIONICS HUD CONTROLS
+    // 7. SUBTLE EXECUTIVE THREE.JS LIDAR TERRAIN VIEWPORT
     (function initHero3D() {
       const containerEl = document.getElementById('threejs-hero-container');
-      if (!containerEl) return;
+      if (!containerEl || typeof THREE === 'undefined') return;
 
-      const width = containerEl.clientWidth || window.innerWidth;
-      const height = containerEl.clientHeight || 540;
+      const width = containerEl.clientWidth || 640;
+      const height = containerEl.clientHeight || 430;
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x02040a, 0.018);
+      scene.fog = new THREE.FogExp2(0x0b1220, 0.016);
 
-      const camera = new THREE.PerspectiveCamera(52, width / height, 0.1, 1000);
-      camera.position.set(24, 20, 24);
+      const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 1000);
+      camera.position.set(24, 18, 24);
 
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
       renderer.setSize(width, height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       containerEl.appendChild(renderer.domElement);
 
-      // Cyberpunk Ambient & Directional Lights
-      const ambientLight = new THREE.AmbientLight(0x00f3ff, 1.8);
-      scene.add(ambientLight);
-
-      const dirLight = new THREE.DirectionalLight(0xff0055, 2.5);
+      scene.add(new THREE.AmbientLight(0x94a3b8, 1.4));
+      const dirLight = new THREE.DirectionalLight(0xe2e8f0, 1.5);
       dirLight.position.set(20, 30, 15);
       scene.add(dirLight);
 
-      // 1. Terrain Topographic Surface (Cyberpunk Wireframe)
-      const gridW = 60;
-      const gridH = 60;
-      const segments = 64;
-      const terrainGeo = new THREE.PlaneGeometry(gridW, gridH, segments, segments);
+      // Subtle topographic mesh
+      const terrainGeo = new THREE.PlaneGeometry(58, 58, 56, 56);
       terrainGeo.rotateX(-Math.PI / 2);
-
       const pos = terrainGeo.attributes.position;
       for (let i = 0; i < pos.count; i++) {
-        const x = pos.getX(i);
-        const z = pos.getZ(i);
-        const elevation = Math.sin(x * 0.12) * Math.cos(z * 0.12) * 3.6 +
-                          Math.sin(x * 0.24 + 1.2) * 1.6 +
-                          Math.cos(z * 0.28) * 1.3 -
-                          Math.exp(-((x*x + z*z) * 0.002)) * 2.2;
-        pos.setY(i, elevation);
+        const x = pos.getX(i), z = pos.getZ(i);
+        const y = Math.sin(x * 0.12) * Math.cos(z * 0.12) * 3.4 + Math.sin(x * 0.24 + 1.2) * 1.4 + Math.cos(z * 0.26) * 1.2;
+        pos.setY(i, y);
       }
       terrainGeo.computeVertexNormals();
 
       const terrainMat = new THREE.MeshLambertMaterial({
-        color: 0x00f3ff,
+        color: 0x38bdf8,
         wireframe: true,
         transparent: true,
-        opacity: 0.45,
+        opacity: 0.2
       });
       const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
       scene.add(terrainMesh);
 
-      // 2. High-density LiDAR Neon Elevation Point Cloud
-      const pointCount = 4800;
+      // Topographic elevation point cloud (Teal -> Steel Blue -> Warm Ochre)
+      const pointCount = 4200;
       const pointGeo = new THREE.BufferGeometry();
       const pointPositions = new Float32Array(pointCount * 3);
       const pointColors = new Float32Array(pointCount * 3);
-
-      const colorLow = new THREE.Color(0x00f3ff);   // Neon Cyan
-      const colorMid = new THREE.Color(0xa855f7);   // Neon Purple
-      const colorHigh = new THREE.Color(0xff0055);  // Neon Pink
+      const cLow = new THREE.Color(0x0d9488);
+      const cMid = new THREE.Color(0x38bdf8);
+      const cHigh = new THREE.Color(0xd97706);
 
       for (let i = 0; i < pointCount; i++) {
-        const px = (Math.random() - 0.5) * 56;
-        const pz = (Math.random() - 0.5) * 56;
-        const py = Math.sin(px * 0.12) * Math.cos(pz * 0.12) * 3.6 +
-                   Math.sin(px * 0.24 + 1.2) * 1.6 +
-                   Math.cos(pz * 0.28) * 1.3 +
-                   Math.random() * 0.7;
-
+        const px = (Math.random() - 0.5) * 54;
+        const pz = (Math.random() - 0.5) * 54;
+        const py = Math.sin(px * 0.12) * Math.cos(pz * 0.12) * 3.4 + Math.sin(px * 0.24 + 1.2) * 1.4 + Math.cos(pz * 0.26) * 1.2 + Math.random() * 0.45;
         pointPositions[i * 3] = px;
-        pointPositions[i * 3 + 1] = py + 0.2;
+        pointPositions[i * 3 + 1] = py + 0.15;
         pointPositions[i * 3 + 2] = pz;
 
-        const normalizedH = Math.min(Math.max((py + 3) / 8, 0), 1);
-        const pColor = new THREE.Color();
-        if (normalizedH < 0.5) {
-          pColor.lerpColors(colorLow, colorMid, normalizedH * 2);
-        } else {
-          pColor.lerpColors(colorMid, colorHigh, (normalizedH - 0.5) * 2);
-        }
-
-        pointColors[i * 3] = pColor.r;
-        pointColors[i * 3 + 1] = pColor.g;
-        pointColors[i * 3 + 2] = pColor.b;
+        const norm = Math.min(Math.max((py + 3) / 8, 0), 1);
+        const col = new THREE.Color();
+        if (norm < 0.55) col.lerpColors(cLow, cMid, norm / 0.55);
+        else col.lerpColors(cMid, cHigh, (norm - 0.55) / 0.45);
+        pointColors[i * 3] = col.r;
+        pointColors[i * 3 + 1] = col.g;
+        pointColors[i * 3 + 2] = col.b;
       }
-
       pointGeo.setAttribute('position', new THREE.BufferAttribute(pointPositions, 3));
       pointGeo.setAttribute('color', new THREE.BufferAttribute(pointColors, 3));
 
-      const pointMat = new THREE.PointsMaterial({
-        size: 0.35,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.95,
-      });
-      const pointCloud = new THREE.Points(pointGeo, pointMat);
+      const pointCloud = new THREE.Points(pointGeo, new THREE.PointsMaterial({ size: 0.3, vertexColors: true, transparent: true, opacity: 0.9 }));
       scene.add(pointCloud);
 
-      // 3. Drone / Quadcopter Model & LiDAR Scanning Beam
+      // Survey UAV + LiDAR Swath Cone
       const droneGroup = new THREE.Group();
-
-      const bodyGeo = new THREE.BoxGeometry(1.6, 0.35, 1.6);
-      const bodyMat = new THREE.MeshPhongMaterial({ color: 0x050505, emissive: 0x00f3ff, emissiveIntensity: 0.8 });
-      const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
-      droneGroup.add(bodyMesh);
-
-      const armGeo = new THREE.BoxGeometry(0.2, 0.15, 3.8);
-      const armMat = new THREE.MeshLambertMaterial({ color: 0x1f2937 });
-      const arm1 = new THREE.Mesh(armGeo, armMat);
-      arm1.rotation.y = Math.PI / 4;
-      droneGroup.add(arm1);
-      const arm2 = new THREE.Mesh(armGeo, armMat);
-      arm2.rotation.y = -Math.PI / 4;
-      droneGroup.add(arm2);
+      droneGroup.add(new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.3, 1.4), new THREE.MeshPhongMaterial({ color: 0x1e293b, emissive: 0x0284c7, emissiveIntensity: 0.35 })));
+      const armGeo = new THREE.BoxGeometry(0.18, 0.12, 3.4);
+      const armMat = new THREE.MeshLambertMaterial({ color: 0x475569 });
+      const arm1 = new THREE.Mesh(armGeo, armMat); arm1.rotation.y = Math.PI / 4; droneGroup.add(arm1);
+      const arm2 = new THREE.Mesh(armGeo, armMat); arm2.rotation.y = -Math.PI / 4; droneGroup.add(arm2);
 
       const rotors = [];
-      const rotorPositions = [[1.3, 0.25, 1.3], [-1.3, 0.25, 1.3], [1.3, 0.25, -1.3], [-1.3, 0.25, -1.3]];
-      const rotorGeo = new THREE.BoxGeometry(1.2, 0.02, 0.12);
-      const rotorMat = new THREE.MeshBasicMaterial({ color: 0x00ff66, transparent: true, opacity: 0.9 });
-
-      rotorPositions.forEach(p => {
-        const rotor = new THREE.Mesh(rotorGeo, rotorMat);
-        rotor.position.set(p[0], p[1], p[2]);
-        droneGroup.add(rotor);
-        rotors.push(rotor);
+      const rotorGeo = new THREE.BoxGeometry(1.1, 0.02, 0.1);
+      const rotorMat = new THREE.MeshBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.8 });
+      [[1.15, 0.22, 1.15], [-1.15, 0.22, 1.15], [1.15, 0.22, -1.15], [-1.15, 0.22, -1.15]].forEach(p => {
+        const r = new THREE.Mesh(rotorGeo, rotorMat);
+        r.position.set(p[0], p[1], p[2]);
+        droneGroup.add(r);
+        rotors.push(r);
       });
 
-      // LiDAR Cone
-      const beamGeo = new THREE.ConeGeometry(4.8, 9.5, 24, 1, true);
+      const beamGeo = new THREE.ConeGeometry(4.4, 9.0, 20, 1, true);
       beamGeo.rotateX(Math.PI);
-      beamGeo.translate(0, -4.75, 0);
-      const beamMat = new THREE.MeshBasicMaterial({
-        color: 0xff0055,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.35,
-        side: THREE.DoubleSide
-      });
+      beamGeo.translate(0, -4.5, 0);
+      const beamMat = new THREE.MeshBasicMaterial({ color: 0xd97706, wireframe: true, transparent: true, opacity: 0.22, side: THREE.DoubleSide });
       const scanCone = new THREE.Mesh(beamGeo, beamMat);
       droneGroup.add(scanCone);
-
       scene.add(droneGroup);
 
-      // Flight Spline
       const pathCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-14, 9, -10),
-        new THREE.Vector3(14, 10, -8),
-        new THREE.Vector3(12, 8.5, 8),
-        new THREE.Vector3(-12, 9.5, 10),
-        new THREE.Vector3(-14, 9, -10)
+        new THREE.Vector3(-13, 9, -9),
+        new THREE.Vector3(13, 10, -8),
+        new THREE.Vector3(11, 8.5, 8),
+        new THREE.Vector3(-11, 9.5, 9),
+        new THREE.Vector3(-13, 9, -9)
       ]);
+      const flightPath = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(pathCurve.getPoints(100)),
+        new THREE.LineDashedMaterial({ color: 0x38bdf8, dashSize: 0.7, gapSize: 0.45, transparent: true, opacity: 0.55 })
+      );
+      flightPath.computeLineDistances();
+      scene.add(flightPath);
 
-      const pathGeo = new THREE.BufferGeometry().setFromPoints(pathCurve.getPoints(120));
-      const pathMat = new THREE.LineDashedMaterial({ color: 0x00f3ff, dashSize: 0.8, gapSize: 0.4, linewidth: 2 });
-      const flightPathLine = new THREE.Line(pathGeo, pathMat);
-      flightPathLine.computeLineDistances();
-      scene.add(flightPathLine);
-
-      // HUD Button Listeners
-      let viewMode = 'iso';
-      let showWire = true;
-      let showPoints = true;
-
+      let viewMode = 'iso', showWire = true, showPoints = true;
       const btnNadir = document.getElementById('btn-cam-nadir');
       const btnIso = document.getElementById('btn-cam-iso');
       const btnOrbit = document.getElementById('btn-cam-orbit');
@@ -1311,125 +1300,77 @@
       const labelWire = document.getElementById('label-wire-mode');
       const headingReadout = document.getElementById('heading-readout');
 
-      function setActiveButton(activeBtn) {
+      function setCamActive(btn) {
         [btnNadir, btnIso, btnOrbit].forEach(b => {
-          if (!b) return;
-          b.classList.remove('bg-neon-cyan', 'text-black', 'glow-cyan', 'font-bold');
-          b.classList.add('text-slate-400');
+          b.classList.remove('bg-sky-600', 'text-white', 'font-semibold');
+          b.classList.add('text-slate-300');
         });
-        if (activeBtn) {
-          activeBtn.classList.remove('text-slate-400');
-          activeBtn.classList.add('bg-neon-cyan', 'text-black', 'glow-cyan', 'font-bold');
+        btn.classList.remove('text-slate-300');
+        btn.classList.add('bg-sky-600', 'text-white', 'font-semibold');
+      }
+
+      btnNadir.addEventListener('click', () => { viewMode = 'nadir'; setCamActive(btnNadir); });
+      btnIso.addEventListener('click', () => { viewMode = 'iso'; setCamActive(btnIso); });
+      btnOrbit.addEventListener('click', () => { viewMode = 'orbit'; setCamActive(btnOrbit); });
+      btnWire.addEventListener('click', () => {
+        if (showWire && showPoints) {
+          showWire = false; terrainMesh.visible = false; labelWire.textContent = 'Points Only';
+        } else if (!showWire && showPoints) {
+          showWire = true; showPoints = false; terrainMesh.visible = true; pointCloud.visible = false; labelWire.textContent = 'Mesh Only';
+        } else {
+          showWire = true; showPoints = true; terrainMesh.visible = true; pointCloud.visible = true; labelWire.textContent = 'Points + Mesh';
         }
-      }
+      });
 
-      if (btnNadir) {
-        btnNadir.addEventListener('click', () => {
-          viewMode = 'nadir';
-          setActiveButton(btnNadir);
-        });
-      }
-
-      if (btnIso) {
-        btnIso.addEventListener('click', () => {
-          viewMode = 'iso';
-          setActiveButton(btnIso);
-        });
-      }
-
-      if (btnOrbit) {
-        btnOrbit.addEventListener('click', () => {
-          viewMode = 'orbit';
-          setActiveButton(btnOrbit);
-        });
-      }
-
-      if (btnWire) {
-        btnWire.addEventListener('click', () => {
-          if (showWire && showPoints) {
-            showWire = false;
-            terrainMesh.visible = false;
-            labelWire.textContent = "POINTS ONLY";
-          } else if (!showWire && showPoints) {
-            showWire = true;
-            showPoints = false;
-            terrainMesh.visible = true;
-            pointCloud.visible = false;
-            labelWire.textContent = "WIRE ONLY";
-          } else {
-            showWire = true;
-            showPoints = true;
-            terrainMesh.visible = true;
-            pointCloud.visible = true;
-            labelWire.textContent = "RGB / WIRE";
-          }
-        });
-      }
-
-      let mouseX = 0, mouseY = 0;
-      let targetX = 0, targetY = 0;
-      const halfX = width / 2;
-      const halfY = height / 2;
-
+      let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
       containerEl.addEventListener('mousemove', (e) => {
         const rect = containerEl.getBoundingClientRect();
-        mouseX = (e.clientX - rect.left - halfX) * 0.001;
-        mouseY = (e.clientY - rect.top - halfY) * 0.001;
+        mouseX = (e.clientX - rect.left - rect.width / 2) * 0.001;
+        mouseY = (e.clientY - rect.top - rect.height / 2) * 0.001;
       });
 
       window.addEventListener('resize', () => {
-        const w = containerEl.clientWidth || window.innerWidth;
-        const h = containerEl.clientHeight || 540;
+        const w = containerEl.clientWidth || 640;
+        const h = containerEl.clientHeight || 430;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
       });
 
       const clock = new THREE.Clock();
-
       function animate() {
         requestAnimationFrame(animate);
-        const time = clock.getElapsedTime();
-
-        rotors.forEach(r => { r.rotation.y += 0.55; });
-
-        const t = (time * 0.075) % 1;
-        const dronePos = pathCurve.getPointAt(t);
-        droneGroup.position.copy(dronePos);
-
-        const tangent = pathCurve.getTangentAt(t);
-        droneGroup.lookAt(dronePos.clone().add(tangent));
-        droneGroup.position.y += Math.sin(time * 3) * 0.2;
-
-        scanCone.scale.x = 1 + Math.sin(time * 4) * 0.15;
-        scanCone.scale.z = 1 + Math.sin(time * 4) * 0.15;
-        beamMat.opacity = 0.25 + Math.sin(time * 6) * 0.15;
+        const t = clock.getElapsedTime();
+        rotors.forEach(r => { r.rotation.y += 0.5; });
+        const u = (t * 0.065) % 1;
+        const dPos = pathCurve.getPointAt(u);
+        const tan = pathCurve.getTangentAt(u);
+        droneGroup.position.copy(dPos);
+        droneGroup.lookAt(dPos.clone().add(tan));
+        droneGroup.position.y += Math.sin(t * 2.5) * 0.15;
 
         targetX += (mouseX - targetX) * 0.05;
         targetY += (mouseY - targetY) * 0.05;
 
         if (viewMode === 'nadir') {
-          camera.position.set(0 + targetX * 10, 38, 0.1 + targetY * 10);
+          camera.position.set(targetX * 8, 36, 0.1 + targetY * 8);
           camera.lookAt(0, 0, 0);
-          if (headingReadout) headingReadout.textContent = "VIEW: NADIR 90° DOWN";
+          headingReadout.textContent = 'VIEW: NADIR 90°';
         } else if (viewMode === 'orbit') {
-          const chaseCam = dronePos.clone().sub(tangent.clone().multiplyScalar(10)).add(new THREE.Vector3(0, 5, 0));
-          camera.position.lerp(chaseCam, 0.08);
-          camera.lookAt(dronePos.x, dronePos.y, dronePos.z);
-          if (headingReadout) headingReadout.textContent = "LOCK: DRONE CHASE";
+          const chase = dPos.clone().sub(tan.clone().multiplyScalar(10)).add(new THREE.Vector3(0, 4.5, 0));
+          camera.position.lerp(chase, 0.08);
+          camera.lookAt(dPos.x, dPos.y, dPos.z);
+          headingReadout.textContent = 'MODE: UAV CHASE';
         } else {
-          camera.position.x = Math.sin(time * 0.06 + targetX) * 28;
-          camera.position.z = Math.cos(time * 0.06 + targetX) * 28;
-          camera.position.y = 18 - targetY * 14;
-          camera.lookAt(0, 2, 0);
-
-          const deg = Math.round(((time * 0.06 + targetX) * (180 / Math.PI)) % 360);
-          if (headingReadout) headingReadout.textContent = `BEARING: ${deg >= 0 ? deg : 360 + deg}° NNE`;
+          camera.position.x = Math.sin(t * 0.05 + targetX) * 26;
+          camera.position.z = Math.cos(t * 0.05 + targetX) * 26;
+          camera.position.y = 17 - targetY * 12;
+          camera.lookAt(0, 1.5, 0);
+          const deg = Math.round(((t * 0.05 + targetX) * (180 / Math.PI)) % 360);
+          headingReadout.textContent = `BEARING: ${deg >= 0 ? deg : 360 + deg}° NNE`;
         }
-
         renderer.render(scene, camera);
       }
-
       animate();
     })();
   </script>
